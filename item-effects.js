@@ -24,11 +24,11 @@
     };
     const itemTypes = new Map(Object.entries(itemTypeGroups).flatMap(([type, names]) => names.map(name => [normalizeName(name), type])));
     const typeDefinitions = {
-        melee: { icon: "GameplayEffects/T_Buff_DynamoMelee_Icon.png", title: "melee weapon", description: "close-range weapon perks" },
-        bow: { icon: "GameplayEffects/T_Buff_DynamoRanged_Icon.png", title: "bow", description: "ranged weapon perks" },
-        projectile: { icon: "GameplayEffects/T_Buff_CogCrossbow_Icon.png", title: "projectile weapon", description: "ranged weapon perks" },
-        artifact: { icon: "Dungeons2Sprite_artifact.png", title: "artifact", description: "artifact perks" },
-        unknown: { icon: "icons/default.png", title: "type unclassified", description: "no item type is defined for this item yet" }
+        melee: { icon: "InventoryIcons/filter_melee_default.png", title: "melee weapon", description: "close-range weapon perks" },
+        bow: { icon: "InventoryIcons/filter_ranged_default.png", title: "bow", description: "ranged weapon perks" },
+        projectile: { icon: "InventoryIcons/power_unknown.png", title: "projectile weapon", description: "ranged weapon perks" },
+        artifact: { icon: "InventoryIcons/filter_consume_default.png", title: "artifact", description: "artifact perks" },
+        unknown: { icon: "InventoryIcons/filter_unknown.png", title: "type unclassified", description: "no item type is defined for this item yet" }
     };
     const rarityDefinitions = {
         common: { multiplier: 1 }, rare: { multiplier: 1 }, epic: { multiplier: 1 }, unique: { multiplier: 1 },
@@ -52,7 +52,7 @@
         melee: [
             { id: "bounty", icon: "GameplayEffects/T_Buff_Cowardice_Icon.png", title: "bounty hunter", text: "deals extra damage to wounded enemies", values: [20, 25, 30] },
             { id: "knockback", icon: "GameplayEffects/T_Buff_Stunned_Icon.png", title: "knockback", text: "attacks push enemies farther away", values: [15, 20, 30] },
-            { id: "critical", icon: "GameplayEffects/T_Buff_StrengthUp_Icon.png", title: "critical hit", text: "chance to deal double damage", values: [5, 10, 15] }
+            { id: "critical", icon: "GameplayEffects/MCD2_Critical_Hit_icon.webp", title: "critical hit", text: "chance to deal double damage", values: [5, 10, 15] }
         ],
         bow: [
             { id: "aim", icon: "GameplayEffects/T_Buff_RollCharge_Icon.png", title: "aim", text: "chance for ranged attacks to deal double damage", values: [10, 15, 20] },
@@ -102,7 +102,7 @@
             const damageText = multiplier === 1 ? "uses the item's listed damage" : `arena weapon damage is multiplied by ${multiplier}`;
             entries.push({ icon: "damagev2.png", title: `${String(rarity || "item")} arena effect`, description: rarityEffect.effect ? `${damageText}; ${rarityEffect.effect}` : damageText });
         }
-        if (classification.type === "unknown") entries.push({ icon: "icons/default.png", title: "rarity perk", description: "not assigned until this item's type is classified" });
+        if (classification.type === "unknown") entries.push({ icon: "InventoryIcons/filter_unknown.png", title: "rarity perk", description: "not assigned until this item's type is classified" });
         return entries;
     }
     function render(name, rarity) {
