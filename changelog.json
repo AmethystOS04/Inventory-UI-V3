@@ -3,6 +3,29 @@
   "project": "Inventory UI",
   "versions": [
     {
+      "version": "3.5.8.1",
+      "date": "2026-11-30",
+      "title": "small patch",
+      "status": "published",
+      "summary": "updated some effect icons\nmove volume controls down so song title doesnt overlap with weekly quest",
+      "sections": [
+        {
+          "id": "effects",
+          "type": "changed",
+          "title": "effects",
+          "description": "updated some icons",
+          "status": "ready"
+        },
+        {
+          "id": "volume-pos",
+          "type": "changed",
+          "title": "volume pos",
+          "description": "move volume controls down so song title doesnt overlap with weekly quest",
+          "status": "ready"
+        }
+      ]
+    },
+    {
       "version": "3.5.8",
       "date": "2026-11-30",
       "title": "the massive content update #2",
