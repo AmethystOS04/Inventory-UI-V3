@@ -2,6 +2,8 @@ window.INVENTORY_EVENT_CATALOG = [
     {
         "id": "sifting-mv5qcqee",
         "name": "sifting",
+        "theme": "auto",
+        "themeColor": "",
         "start": "2026-11-15T21:53:00.000Z",
         "end": "2026-11-18T21:53:00.000Z",
         "items": [
@@ -11,8 +13,38 @@ window.INVENTORY_EVENT_CATALOG = [
         ]
     },
     {
+        "id": "frosting-winter-mv5qedff",
+        "name": "frosting winter",
+        "theme": "winter",
+        "themeColor": "#b8fff1",
+        "start": "2026-12-10T21:54:00.000Z",
+        "end": "2026-12-16T05:00:00.000Z",
+        "items": [
+            "Blue Crucible",
+            "Frost Slayer",
+            "Shivering Bow",
+            "Winter's Touch"
+        ]
+    },
+    {
+        "id": "voiding-age-mv5qf9kt",
+        "name": "voiding age",
+        "theme": "auto",
+        "themeColor": "",
+        "start": "2027-01-06T21:55:00.000Z",
+        "end": "2027-01-14T21:55:00.000Z",
+        "items": [
+            "Crucible",
+            "The End Crystal's Beam",
+            "The Starless Night",
+            "Void Stabilizer"
+        ]
+    },
+    {
         "id": "staring-space-mv5qh7oy",
         "name": "starring space",
+        "theme": "auto",
+        "themeColor": "",
         "start": "2027-02-28T21:57:00.000Z",
         "end": "2027-03-03T21:58:00.000Z",
         "items": [
@@ -25,6 +57,8 @@ window.INVENTORY_EVENT_CATALOG = [
     {
         "id": "birthday-mv5qbt0e",
         "name": "birthday",
+        "theme": "auto",
+        "themeColor": "",
         "start": "2027-09-29T20:59:00.000Z",
         "end": "2027-09-29T21:59:00.000Z",
         "items": [
@@ -44,6 +78,36 @@ window.INVENTORY_EVENT_CATALOG = [
         "items": [
             "Ultimate Pickaxe",
             "Ultimate Sword"
+        ]
+    },
+    {
+        "id": "amethyst-clustering-mv5r2h27",
+        "name": "amethyst clustering",
+        "theme": "amethyst",
+        "themeColor": "#5900ff",
+        "start": "2026-11-06T22:13:00.000Z",
+        "end": "2026-11-09T22:14:00.000Z",
+        "items": [
+            "Amethyst Spear",
+            "Huge Amethyst Cluster",
+            "Medium Amethyst Bud",
+            "Smol Amethyst Shard"
+        ]
+    },
+    {
+        "id": "lightning-mvxbu24r",
+        "name": "Lightning",
+        "theme": "lightning",
+        "themeColor": "#ffbb00",
+        "start": "2026-11-26T05:23:00.000Z",
+        "end": "2026-11-28T11:23:00.000Z",
+        "items": [
+            "Electric Hammer V1",
+            "Electric Hammer V2",
+            "Lightning Rod (MCDII)",
+            "Stormlander",
+            "Stormlander V2",
+            "Thundering Quiver"
         ]
     },
     {
@@ -68,34 +132,6 @@ window.INVENTORY_EVENT_CATALOG = [
             "Slaymore",
             "Soul Reaper",
             "Twilight Dagger"
-        ]
-    },
-    {
-        "id": "voiding-age-mv5qf9kt",
-        "name": "voiding age",
-        "theme": "auto",
-        "themeColor": "",
-        "start": "2027-01-06T21:55:00.000Z",
-        "end": "2027-01-14T21:55:00.000Z",
-        "items": [
-            "Crucible",
-            "The End Crystal's Beam",
-            "The Starless Night",
-            "Void Stabilizer"
-        ]
-    },
-    {
-        "id": "amethyst-clustering-mv5r2h27",
-        "name": "amethyst clustering",
-        "theme": "amethyst",
-        "themeColor": "#5900ff",
-        "start": "2026-11-06T22:13:00.000Z",
-        "end": "2026-11-09T22:14:00.000Z",
-        "items": [
-            "Amethyst Spear",
-            "Huge Amethyst Cluster",
-            "Medium Amethyst Bud",
-            "Smol Amethyst Shard"
         ]
     },
     {
@@ -171,20 +207,6 @@ window.INVENTORY_EVENT_CATALOG = [
         ]
     },
     {
-        "id": "frosting-winter-mv5qedff",
-        "name": "frosting winter",
-        "theme": "winter",
-        "themeColor": "#b8fff1",
-        "start": "2026-12-10T21:54:00.000Z",
-        "end": "2026-12-16T05:00:00.000Z",
-        "items": [
-            "Blue Crucible",
-            "Frost Slayer",
-            "Shivering Bow",
-            "Winter's Touch"
-        ]
-    },
-    {
         "id": "ass-mwk0aplx",
         "name": "ASS",
         "theme": "ass",
@@ -197,6 +219,17 @@ window.INVENTORY_EVENT_CATALOG = [
             "Energizer of Souls",
             "Log Stick (ASS)",
             "The End Crystal's Beam (ASS)"
+        ]
+    },
+    {
+        "id": "stardust-season-mx2opc7i",
+        "name": "stardust season",
+        "theme": "auto",
+        "themeColor": "",
+        "start": "2026-11-30T03:03:00.000Z",
+        "end": "2026-12-10T03:03:00.000Z",
+        "items": [
+            "Yellow Crucible"
         ]
     }
 ];
@@ -212,9 +245,24 @@ window.INVENTORY_EVENT_PRESETS = [
         "color": "#9900ff"
     },
     {
+        "id": "aura",
+        "name": "aura",
+        "color": "#fff700"
+    },
+    {
         "id": "deepdarkv2",
         "name": "deepdarkv2",
         "color": "#0011ff"
+    },
+    {
+        "id": "golden-hour",
+        "name": "golden hour",
+        "color": "#cda618"
+    },
+    {
+        "id": "lightning",
+        "name": "lightning",
+        "color": "#ffbb00"
     },
     {
         "id": "mcdi",
@@ -227,9 +275,24 @@ window.INVENTORY_EVENT_PRESETS = [
         "color": "#00bfff"
     },
     {
+        "id": "moon",
+        "name": "moon",
+        "color": "#172a8c"
+    },
+    {
+        "id": "ransom",
+        "name": "ransom",
+        "color": "#cd1818"
+    },
+    {
         "id": "thunder",
         "name": "thunder",
         "color": "#0084ff"
+    },
+    {
+        "id": "twilight",
+        "name": "twilight",
+        "color": "#17548c"
     },
     {
         "id": "ultimated",

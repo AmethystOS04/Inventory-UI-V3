@@ -603,6 +603,8 @@ html[data-reality="deepdark"] .info-panel::after {
 .weekly-actions { display:flex; flex-direction:column; gap:8px; }
 #arenaShopDialog[hidden] { display:none; }
 #arenaShopDialog { position:fixed; inset:0; z-index:10002; display:grid; place-items:center; padding:18px; background:rgba(3,3,12,.82); backdrop-filter:blur(7px); }
+#roundUpgradeDialog[hidden] { display:none; }
+#roundUpgradeDialog { position:fixed; inset:0; z-index:10003; display:grid; place-items:center; padding:18px; background:rgba(3,3,12,.86); backdrop-filter:blur(7px); }
 .arena-shop-box { width:min(720px, 100%); max-height:min(82vh, 760px); overflow:auto; padding:20px; border:1px solid #29d7e8; border-radius:18px; background:#10101b; color:#fff; box-shadow:0 0 32px #00cde777; }
 .arena-shop-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
 .arena-shop-head h2 { margin:0; color:#8cf5ff; }
@@ -2441,6 +2443,13 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
     </section>
 </div>
 
+<div id="roundUpgradeDialog" hidden role="dialog" aria-modal="true" aria-labelledby="roundUpgradeTitle">
+    <section class="arena-shop-box" style="width:min(900px,100%);max-height:90vh;overflow:auto">
+        <div class="arena-shop-head"><div><h2 id="roundUpgradeTitle">round cleared</h2><p>choose one upgrade before the next wave</p></div></div>
+        <div id="roundUpgradeChoices" class="arena-shop-grid"></div>
+    </section>
+</div>
+
   <script src="weapon-cost.js"></script>
   <script src="item-effects.js?v=20261126-resilience1"></script>
   <script src="scriptv3.js?v=20261126-resilience1"></script>
@@ -2453,7 +2462,7 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
   <script src="infopanelweaponicons.js?v=20261126-no-crown1"></script>
       <script src="volume.js?v=20261012-volume-save2"></script>
       <script src="reality.js"></script>
-  <script src="missions.js?v=20261126-resilience1"></script>
+  <script src="missions.js?v=20261129-weekly-date1"></script>
       <script src="item-sheet.js?v=20261126-hardcoded-csv1"></script>
   <script src="badge-system.js?v=20261126-cleanup1"></script>
   <script src="save-format.js?v=20261012-player-save1"></script>
