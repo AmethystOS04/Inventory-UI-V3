@@ -1,0 +1,893 @@
+{
+  "version": 1,
+  "settings": {
+    "waveLength": 15,
+    "spawnInterval": 1.45,
+    "enemyLimit": 80,
+    "bossHealthScale": 1
+  },
+  "enemies": [
+    {
+      "id": "arena-drawn-creeper-mvd3rapb",
+      "name": "Drawn Creeper",
+      "hp": 30,
+      "speed": 55,
+      "size": 14,
+      "damage": 10,
+      "color": "#8efe06",
+      "texture": ""
+    },
+    {
+      "id": "stardust-lord-mx2nzk6o",
+      "name": "stardust lord",
+      "hp": 300,
+      "speed": 55,
+      "size": 14,
+      "damage": 1,
+      "color": "#ffc800",
+      "texture": "stardust-lord-mx2nzk6o-1796006758447.png"
+    },
+    {
+      "id": "doom-mx2ohmq4",
+      "name": "doom",
+      "hp": 999,
+      "speed": 55,
+      "size": 20,
+      "damage": 10,
+      "color": "#ff6600",
+      "texture": "doom-mx2ohmq4-1796007642638.png"
+    },
+    {
+      "id": "frozen-icicle-mx2oxkh0",
+      "name": "frozen icicle",
+      "hp": 3,
+      "speed": 55,
+      "size": 14,
+      "damage": 1,
+      "color": "#56b8d5",
+      "texture": "frozen-icicle-mx2oxkh0-1796008345502.png"
+    }
+  ],
+  "boosts": [
+    {
+      "id": "arena-amethyst-potion-mvd3w6r1",
+      "name": "Amethyst Potion",
+      "effect": "resistance",
+      "strength": 10,
+      "duration": 3,
+      "color": "#bc62ff",
+      "texture": ""
+    },
+    {
+      "id": "moonlight-float-mx2n6gwg",
+      "name": "Moonlight Float",
+      "effect": "damage",
+      "strength": 10,
+      "duration": 8,
+      "color": "#80dfff",
+      "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACmUlEQVR4AeyUT2sTURTFz0u0RGMIgn+2+gnUgsvkkwi2ZpOdbrpR0YVUcam7ShNdVGo3tvoR0l0XFTdaSnFRhBabgiHaJjaZ5z2TvCTzL/NCFUFS5jd33pt73znvvkkT+Md/YwP/XwfWa3VtsPm8/mgHKEzRa9kMyLNUSnM8jJENvGw6vR1ScBCKEgo+T6UYYhnZwJXGT3fRj6k0DO5E90ZhwuHtRkMxDiPSQKmtQ3dqRGnEwF2vXjwPI5w5OISNOI2FGig5ul34tIG1iVMuk9tfQSjOoqYD94wpSih85+EDGF7NPmaaFaEGpG++efmWtMb05gamtzSKX1Rvt0bUSi0kySfkzShubYLk3i0jT1aWod4/FZ54E7ujXEuDnJg42Z2JD5EG8itvkRdBoqQB/qX8O8+1HGhoZ+reXdyYmfGnR44jDXQqqNyBi0MkKBQG83l0PH/CsQ0xBmyWOF6OlQHpgaOUOoRSnX8Covmh9h2V/Wqfz9uokP098BgkxeqyMsDWQut0pbqXNqL1Vqsv8O2g83zhtBuLUzfdaHMLNSC/OE8td7squ/VMmsGg+M4OIPxqNnudMmlRMdQAkyvSysHdyjFwug+FCXdNum/Ki2+ApaUz3WFsCDWgpOdDKynMhLPye/e1yzdk1lACBsqOXnMXkVZ6Kjl5dAQIql0DSLUK7O66bWfrPfmWg4ABqbve6wBNGChEQSFwHFJkrl6tmYiJAQPcaEyN93UyC3RZfzHvfWcxChgoJJWiCX5MBqUUjEggisjlS+dQXpiTp9GvgAEuQROMhvnXiygtzDmEQn7uP5rF1foPN/1Wgm7dR6tbqAFWciEDDRUSKknM3GDk+8lsRhHWjkKkgVEWOU7u2MC4A3+9A3Ef6G8AAAD//5xmdQEAAAAGSURBVAMAU5tTUGRhw1AAAAAASUVORK5CYII="
+    },
+    {
+      "id": "starlight-jug-mx2o7tvw",
+      "name": "starlight jug",
+      "effect": "speed",
+      "strength": 10,
+      "duration": 8,
+      "color": "#fff700"
+    }
+  ],
+  "waves": [
+    {
+      "round": 1,
+      "hpScale": 1,
+      "speedScale": 1,
+      "extraEnemies": 0,
+      "waveLength": 0,
+      "spawnInterval": 0,
+      "enemyLimit": 0,
+      "placements": []
+    },
+    {
+      "round": 3,
+      "hpScale": 1,
+      "speedScale": 4,
+      "extraEnemies": 65,
+      "waveLength": 0,
+      "spawnInterval": 0,
+      "enemyLimit": 0,
+      "placements": [
+        {
+          "kind": "boost",
+          "id": "moonlight-float-mx2n6gwg",
+          "name": "Moonlight Float",
+          "color": "#80dfff",
+          "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACmUlEQVR4AeyUT2sTURTFz0u0RGMIgn+2+gnUgsvkkwi2ZpOdbrpR0YVUcam7ShNdVGo3tvoR0l0XFTdaSnFRhBabgiHaJjaZ5z2TvCTzL/NCFUFS5jd33pt73znvvkkT+Md/YwP/XwfWa3VtsPm8/mgHKEzRa9kMyLNUSnM8jJENvGw6vR1ScBCKEgo+T6UYYhnZwJXGT3fRj6k0DO5E90ZhwuHtRkMxDiPSQKmtQ3dqRGnEwF2vXjwPI5w5OISNOI2FGig5ul34tIG1iVMuk9tfQSjOoqYD94wpSih85+EDGF7NPmaaFaEGpG++efmWtMb05gamtzSKX1Rvt0bUSi0kySfkzShubYLk3i0jT1aWod4/FZ54E7ujXEuDnJg42Z2JD5EG8itvkRdBoqQB/qX8O8+1HGhoZ+reXdyYmfGnR44jDXQqqNyBi0MkKBQG83l0PH/CsQ0xBmyWOF6OlQHpgaOUOoRSnX8Covmh9h2V/Wqfz9uokP098BgkxeqyMsDWQut0pbqXNqL1Vqsv8O2g83zhtBuLUzfdaHMLNSC/OE8td7squ/VMmsGg+M4OIPxqNnudMmlRMdQAkyvSysHdyjFwug+FCXdNum/Ki2+ApaUz3WFsCDWgpOdDKynMhLPye/e1yzdk1lACBsqOXnMXkVZ6Kjl5dAQIql0DSLUK7O66bWfrPfmWg4ABqbve6wBNGChEQSFwHFJkrl6tmYiJAQPcaEyN93UyC3RZfzHvfWcxChgoJJWiCX5MBqUUjEggisjlS+dQXpiTp9GvgAEuQROMhvnXiygtzDmEQn7uP5rF1foPN/1Wgm7dR6tbqAFWciEDDRUSKknM3GDk+8lsRhHWjkKkgVEWOU7u2MC4A3+9A3Ef6G8AAAD//5xmdQEAAAAGSURBVAMAU5tTUGRhw1AAAAAASUVORK5CYII=",
+          "wave": 3,
+          "x": 0.1618895966029724,
+          "y": 0.3762623034641442
+        },
+        {
+          "kind": "boost",
+          "id": "moonlight-float-mx2n6gwg",
+          "name": "Moonlight Float",
+          "color": "#80dfff",
+          "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACmUlEQVR4AeyUT2sTURTFz0u0RGMIgn+2+gnUgsvkkwi2ZpOdbrpR0YVUcam7ShNdVGo3tvoR0l0XFTdaSnFRhBabgiHaJjaZ5z2TvCTzL/NCFUFS5jd33pt73znvvkkT+Md/YwP/XwfWa3VtsPm8/mgHKEzRa9kMyLNUSnM8jJENvGw6vR1ScBCKEgo+T6UYYhnZwJXGT3fRj6k0DO5E90ZhwuHtRkMxDiPSQKmtQ3dqRGnEwF2vXjwPI5w5OISNOI2FGig5ul34tIG1iVMuk9tfQSjOoqYD94wpSih85+EDGF7NPmaaFaEGpG++efmWtMb05gamtzSKX1Rvt0bUSi0kySfkzShubYLk3i0jT1aWod4/FZ54E7ujXEuDnJg42Z2JD5EG8itvkRdBoqQB/qX8O8+1HGhoZ+reXdyYmfGnR44jDXQqqNyBi0MkKBQG83l0PH/CsQ0xBmyWOF6OlQHpgaOUOoRSnX8Covmh9h2V/Wqfz9uokP098BgkxeqyMsDWQut0pbqXNqL1Vqsv8O2g83zhtBuLUzfdaHMLNSC/OE8td7squ/VMmsGg+M4OIPxqNnudMmlRMdQAkyvSysHdyjFwug+FCXdNum/Ki2+ApaUz3WFsCDWgpOdDKynMhLPye/e1yzdk1lACBsqOXnMXkVZ6Kjl5dAQIql0DSLUK7O66bWfrPfmWg4ABqbve6wBNGChEQSFwHFJkrl6tmYiJAQPcaEyN93UyC3RZfzHvfWcxChgoJJWiCX5MBqUUjEggisjlS+dQXpiTp9GvgAEuQROMhvnXiygtzDmEQn7uP5rF1foPN/1Wgm7dR6tbqAFWciEDDRUSKknM3GDk+8lsRhHWjkKkgVEWOU7u2MC4A3+9A3Ef6G8AAAD//5xmdQEAAAAGSURBVAMAU5tTUGRhw1AAAAAASUVORK5CYII=",
+          "wave": 3,
+          "x": 0.7860934182590233,
+          "y": 0.46932123226383743
+        },
+        {
+          "kind": "boost",
+          "id": "starlight-jug-mx2o7tvw",
+          "name": "starlight jug",
+          "color": "#fff700",
+          "icon": "starlight-jug-mx2o7tvw-1796007293194.png",
+          "wave": 3,
+          "x": 0.5485436893203883,
+          "y": 0.1647385913332481
+        },
+        {
+          "kind": "boost",
+          "id": "starlight-jug-mx2o7tvw",
+          "name": "starlight jug",
+          "color": "#fff700",
+          "icon": "starlight-jug-mx2o7tvw-1796007293194.png",
+          "wave": 3,
+          "x": 0.5420711974110033,
+          "y": 0.6371916144701522
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "wave": 3,
+          "x": 0.6132686084142395,
+          "y": 0.07270228812476032
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "wave": 3,
+          "x": 0.5064724919093851,
+          "y": 0.0972453023136904
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "wave": 3,
+          "x": 0.5377562028047465,
+          "y": 0.23018662917039498
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "wave": 3,
+          "x": 0.5776699029126213,
+          "y": 0.2547296433593251
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "wave": 3,
+          "x": 0.6057173678532902,
+          "y": 0.1545123354211939
+        },
+        {
+          "kind": "enemy",
+          "id": "doom-mx2ohmq4",
+          "name": "doom",
+          "color": "#00c3ff",
+          "icon": "doom-mx2ohmq4-1796007642638.png",
+          "wave": 3,
+          "x": 0.49460625674217906,
+          "y": 0.16064808896842644
+        },
+        {
+          "kind": "enemy",
+          "id": "doom-mx2ohmq4",
+          "name": "doom",
+          "color": "#00c3ff",
+          "icon": "doom-mx2ohmq4-1796007642638.png",
+          "wave": 3,
+          "x": 0.5107874865156419,
+          "y": 0.13405982359708551
+        },
+        {
+          "kind": "enemy",
+          "id": "doom-mx2ohmq4",
+          "name": "doom",
+          "color": "#00c3ff",
+          "icon": "doom-mx2ohmq4-1796007642638.png",
+          "wave": 3,
+          "x": 0.5528586839266451,
+          "y": 0.07270228812476032
+        },
+        {
+          "kind": "enemy",
+          "id": "doom-mx2ohmq4",
+          "name": "doom",
+          "color": "#00c3ff",
+          "icon": "doom-mx2ohmq4-1796007642638.png",
+          "wave": 3,
+          "x": 0.5701186623516721,
+          "y": 0.11974306532020963
+        },
+        {
+          "kind": "enemy",
+          "id": "doom-mx2ohmq4",
+          "name": "doom",
+          "color": "#00c3ff",
+          "icon": "doom-mx2ohmq4-1796007642638.png",
+          "wave": 3,
+          "x": 0.5690399137001079,
+          "y": 0.11974306532020963
+        },
+        {
+          "kind": "enemy",
+          "id": "doom-mx2ohmq4",
+          "name": "doom",
+          "color": "#00c3ff",
+          "icon": "doom-mx2ohmq4-1796007642638.png",
+          "wave": 3,
+          "x": 0.529126213592233,
+          "y": 0.08906429758404705
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "stardust-lord-mx2nzk6o-1796006758447.png",
+          "wave": 3,
+          "x": 0.558252427184466,
+          "y": 0.15655758660360475
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "stardust-lord-mx2nzk6o-1796006758447.png",
+          "wave": 3,
+          "x": 0.575512405609493,
+          "y": 0.18723635433976735
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "stardust-lord-mx2nzk6o-1796006758447.png",
+          "wave": 3,
+          "x": 0.580906148867314,
+          "y": 0.20973411734628658
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "stardust-lord-mx2nzk6o-1796006758447.png",
+          "wave": 3,
+          "x": 0.5399137001078749,
+          "y": 0.5758340789978269
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "stardust-lord-mx2nzk6o-1796006758447.png",
+          "wave": 3,
+          "x": 0.5010787486515642,
+          "y": 0.6433273680173847
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "stardust-lord-mx2nzk6o-1796006758447.png",
+          "wave": 3,
+          "x": 0.5388349514563107,
+          "y": 0.7210469129489966
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "stardust-lord-mx2nzk6o-1796006758447.png",
+          "wave": 3,
+          "x": 0.5895361380798274,
+          "y": 0.6944586475776556
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "stardust-lord-mx2nzk6o-1796006758447.png",
+          "wave": 3,
+          "x": 0.5906148867313916,
+          "y": 0.612648600281222
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.7923408845738943,
+          "y": 0.3917614725808513
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.831175836030205,
+          "y": 0.48379777578933914
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.8149946062567421,
+          "y": 0.5308385529847884
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.7610571736785329,
+          "y": 0.5124312923430909
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.7179072276159655,
+          "y": 0.4531190080531765
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.7394822006472492,
+          "y": 0.3917614725808513
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.7686084142394822,
+          "y": 0.37744471430397547
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.8225458468176915,
+          "y": 0.43880224977630067
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.8290183387270766,
+          "y": 0.5022050364310366
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.7988133764832794,
+          "y": 0.5062955387958583
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.796655879180151,
+          "y": 0.4735715198772849
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.7923408845738943,
+          "y": 0.4674357663300524
+        },
+        {
+          "kind": "enemy",
+          "id": "frozen-icicle-mx2oxkh0",
+          "name": "frozen icicle",
+          "color": "#56b8d5",
+          "icon": "frozen-icicle-mx2oxkh0-1796008345502.png",
+          "wave": 3,
+          "x": 0.7815533980582524,
+          "y": 0.4613000127828199
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "hpScale": 1,
+      "speedScale": 1,
+      "extraEnemies": 0,
+      "waveLength": 0,
+      "spawnInterval": 0,
+      "enemyLimit": 0,
+      "placements": [
+        {
+          "kind": "boost",
+          "id": "arena-amethyst-potion-mvd3w6r1",
+          "name": "Amethyst Potion",
+          "color": "#bc62ff",
+          "icon": "",
+          "at": 0,
+          "x": 0.6268577494692145,
+          "y": 0.5112488815032596,
+          "wave": 7
+        },
+        {
+          "kind": "boost",
+          "id": "arena-amethyst-potion-mvd3w6r1",
+          "name": "Amethyst Potion",
+          "color": "#bc62ff",
+          "icon": "",
+          "at": 0,
+          "x": 0.7457537154989384,
+          "y": 0.711683497379522,
+          "wave": 7
+        },
+        {
+          "kind": "boost",
+          "id": "arena-amethyst-potion-mvd3w6r1",
+          "name": "Amethyst Potion",
+          "color": "#bc62ff",
+          "icon": "",
+          "at": 0,
+          "x": 0.9023732470334412,
+          "y": 0.40812348204013804,
+          "wave": 7
+        },
+        {
+          "kind": "boost",
+          "id": "arena-amethyst-potion-mvd3w6r1",
+          "name": "Amethyst Potion",
+          "color": "#bc62ff",
+          "icon": "",
+          "at": 0,
+          "x": 0.9519956850053938,
+          "y": 0.09110954876645788,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.88403451995685,
+          "y": 0.07474753930717117,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.7254584681769147,
+          "y": 0.06861178575993865,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.6564185544768069,
+          "y": 0.11565256295538796,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.5787486515641855,
+          "y": 0.12587881886744215,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.48274002157497303,
+          "y": 0.076792790489582,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.3435814455231931,
+          "y": 0.11360731177297712,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.3295577130528587,
+          "y": 0.11360731177297712,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.2680690399137001,
+          "y": 0.11156206059056628,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.17853290183387271,
+          "y": 0.076792790489582,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.1796116504854369,
+          "y": 0.076792790489582,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.33495145631067963,
+          "y": 0.10133580467851208,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.2001078748651564,
+          "y": 0.08906429758404705,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.1267529665587918,
+          "y": 0.09110954876645788,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.1256742179072276,
+          "y": 0.09110954876645788,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.016720604099244876,
+          "y": 0.12996932123226385,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "arena-drawn-creeper-mvd3rapb",
+          "name": "Drawn Creeper",
+          "color": "#8efe06",
+          "icon": "",
+          "at": 0,
+          "x": 0.016720604099244876,
+          "y": 0.12996932123226385,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "",
+          "at": 0,
+          "x": 0.1407766990291262,
+          "y": 0.9910200690272274,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "",
+          "at": 0,
+          "x": 0.2626752966558792,
+          "y": 0.9807938131151732,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "",
+          "at": 0,
+          "x": 0.33171521035598706,
+          "y": 0.9746580595679407,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "",
+          "at": 0,
+          "x": 0.5021574973031284,
+          "y": 0.9562507989262431,
+          "wave": 7
+        },
+        {
+          "kind": "enemy",
+          "id": "stardust-lord-mx2nzk6o",
+          "name": "stardust lord",
+          "color": "#ffc800",
+          "icon": "",
+          "at": 0,
+          "x": 0.6089536138079827,
+          "y": 0.982839064297584,
+          "wave": 7
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "hpScale": 1,
+      "speedScale": 1,
+      "extraEnemies": 0,
+      "waveLength": 0,
+      "spawnInterval": 0,
+      "enemyLimit": 0,
+      "placements": [
+        {
+          "kind": "boost",
+          "id": "starlight-jug-mx2o7tvw",
+          "name": "starlight jug",
+          "color": "#fff700",
+          "icon": "starlight-jug-mx2o7tvw-1796007293194.png",
+          "wave": 8,
+          "x": 0.5798274002157497,
+          "y": 0.6760513869359581
+        },
+        {
+          "kind": "boost",
+          "id": "starlight-jug-mx2o7tvw",
+          "name": "starlight jug",
+          "color": "#fff700",
+          "icon": "starlight-jug-mx2o7tvw-1796007293194.png",
+          "wave": 8,
+          "x": 0.31661272923408845,
+          "y": 0.7476351783203374
+        },
+        {
+          "kind": "boost",
+          "id": "starlight-jug-mx2o7tvw",
+          "name": "starlight jug",
+          "color": "#fff700",
+          "icon": "starlight-jug-mx2o7tvw-1796007293194.png",
+          "wave": 8,
+          "x": 0.11704422869471413,
+          "y": 0.600377093186757
+        },
+        {
+          "kind": "boost",
+          "id": "starlight-jug-mx2o7tvw",
+          "name": "starlight jug",
+          "color": "#fff700",
+          "icon": "starlight-jug-mx2o7tvw-1796007293194.png",
+          "wave": 8,
+          "x": 0.7179072276159655,
+          "y": 0.34676594656781284
+        }
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "round-damage",
+      "name": "damage boost",
+      "effects": [
+        {
+          "effect": "damage",
+          "strength": 1
+        }
+      ],
+      "description": "deal extra damage with every weapon",
+      "maxPerRun": 0
+    },
+    {
+      "id": "round-health",
+      "name": "extra health",
+      "effects": [
+        {
+          "effect": "maxHealth",
+          "strength": 1
+        }
+      ],
+      "description": "gain another maximum heart",
+      "maxPerRun": 0
+    },
+    {
+      "id": "round-resistance",
+      "name": "rift resistance",
+      "effects": [
+        {
+          "effect": "resistance",
+          "strength": 1
+        }
+      ],
+      "description": "reduce damage from rift creatures",
+      "maxPerRun": 0
+    },
+    {
+      "id": "arena-sweeping-blade-mvd59w20-j1dfu",
+      "name": "sweeping blade",
+      "description": "attack more entities per swing",
+      "maxPerRun": 0,
+      "effects": [
+        {
+          "effect": "sweepingEdge",
+          "strength": 2
+        }
+      ]
+    },
+    {
+      "id": "moonlight-jug-mx2nhbl3",
+      "name": "moonlight jug",
+      "description": "gain 10 min health",
+      "maxPerRun": 0,
+      "mode": "guided",
+      "effects": [
+        {
+          "type": "health",
+          "value": 10
+        }
+      ],
+      "code": ""
+    },
+    {
+      "id": "curiousity-mx2p74mf",
+      "name": "curiousity",
+      "description": "dont let it get you",
+      "maxPerRun": 1,
+      "mode": "guided",
+      "effects": [
+        {
+          "type": "health",
+          "value": 1
+        },
+        {
+          "type": "damage",
+          "value": 1
+        },
+        {
+          "type": "speed",
+          "value": 1
+        },
+        {
+          "type": "rapid",
+          "value": 10
+        },
+        {
+          "type": "resistance",
+          "value": 10
+        }
+      ],
+      "code": ""
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 (() => {
     const storageKey = "dailyMissionsV1";
     const catalogStorageKey = "customQuestDefinitionsV1";
+    const arenaContentUrl = "rift-arena-content.json";
+    let publicArenaContent = { version: 1, settings: { waveLength: 15, spawnInterval: 1.45, enemyLimit: 80, bossHealthScale: 1 }, enemies: [], boosts: [], waves: [], upgrades: [] };
+    fetch(arenaContentUrl, { cache: "no-store" }).then(response => response.ok ? response.json() : null).then(value => { if (value && Number(value.version) === 1) publicArenaContent = { ...publicArenaContent, ...value, settings: { ...publicArenaContent.settings, ...(value.settings || {}) } }; }).catch(() => {});
+    function arenaRule(name, fallback) { const value = Number(publicArenaContent.settings?.[name]); return Number.isFinite(value) && value > 0 ? value : fallback; }
     const badgePeekQuestProgressKey = "badgePeekQuestProgressV1";
     const badgePeekStateKey = "badgeSecretPeekStateV1";
     const badgePeekPenaltiesDisabledKey = "badgePeekPenaltiesDisabledV1";
@@ -743,8 +747,18 @@
             return Number(card?.dataset.resilience ?? card?.dataset.protection) || 0;
         }));
     }
+    const arenaBuffs = { damage: 0, speed: 0, resistance: 0, rapid: 0 };
+    const arenaBuffStrengths = { damage: 0, speed: 0, resistance: 0, rapid: 0 };
+    let arenaPickups = [];
+    let configuredRounds = new Set();
+    let upgradeChoicePending = false;
+    let pendingUpgradeWave = 0;
+    const runUpgradeLevels = { damage: 0, health: 0, resistance: 0, speed: 0, rapid: 0 };
+    const runUpgradePicks = {};
+    const roundUpgradeDialog = document.getElementById("roundUpgradeDialog");
+    const roundUpgradeChoices = document.getElementById("roundUpgradeChoices");
     function incomingDamageMultiplier() {
-        return 1 - Math.min(75, selectedResilience()) / 100;
+        return (1 - Math.min(75, selectedResilience()) / 100) * Math.max(.1, 1 - Math.min(.75, arenaBuffStrengths.resistance + runUpgradeLevels.resistance * .05));
     }
     function getArenaSprite(image, size, preserveAspect = false) {
         if (!image?.complete || !image.naturalWidth || !image.naturalHeight) return null;
@@ -1029,12 +1043,12 @@
         weeklyRefreshButton.title = mpBalance < refreshCost ? `need ${formatAmount(refreshCost - mpBalance)} more mp` : `spend ${formatAmount(refreshCost)} mp to get a new weekly challenge`;
         weeklyRefreshButton.textContent = `refresh weekly · ${formatAmount(refreshCost)} mp`;
         if (weeklyState.completed) {
-            weeklyStatus.textContent = `completed this week · resets in ${timeUntilNextWeek()}${challenge.unlockItem ? ` · ${challenge.unlockItem} unlocked` : ""}`;
+            weeklyStatus.textContent = `completed this week · resets in ${timeUntilNextWeek()} · ${nextWeekRefreshDate()}${challenge.unlockItem ? ` · ${challenge.unlockItem} unlocked` : ""}`;
             weeklyStatus.classList.add("complete");
             weeklyButton.textContent = "replay challenge";
             weeklyButton.disabled = false;
         } else {
-            weeklyStatus.textContent = `refreshes in ${timeUntilNextWeek()}`;
+            weeklyStatus.textContent = `refreshes in ${timeUntilNextWeek()} · ${nextWeekRefreshDate()}`;
             weeklyStatus.classList.remove("complete");
             weeklyButton.textContent = "play challenge";
             weeklyButton.disabled = false;
@@ -1054,6 +1068,14 @@
         const daysUntilSunday = (7 - next.getDay()) % 7 || 7;
         next.setDate(next.getDate() + daysUntilSunday);
         return formatTime(next - new Date());
+    }
+
+    function nextWeekRefreshDate() {
+        const next = new Date();
+        next.setHours(0, 0, 0, 0);
+        const daysUntilSunday = (7 - next.getDay()) % 7 || 7;
+        next.setDate(next.getDate() + daysUntilSunday);
+        return next.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }).toLowerCase();
     }
 
     function formatTime(milliseconds) {
@@ -1112,6 +1134,8 @@
     function finishRun(won, message) {
         if (!running) return;
         running = false;
+        upgradeChoicePending = false;
+        if (roundUpgradeDialog) roundUpgradeDialog.hidden = true;
         if (arenaDifficultyPicker) arenaDifficultyPicker.disabled = false;
         if (arenaModePicker) arenaModePicker.disabled = false;
         if (arenaBossGoalPicker) arenaBossGoalPicker.disabled = false;
@@ -1317,6 +1341,7 @@
             ctx.shadowBlur = 0;
         });
         ctx.globalAlpha = 1;
+        arenaPickups.forEach(pickup => { if (pickup.iconImage?.complete && pickup.iconImage.naturalWidth) { ctx.drawImage(pickup.iconImage, pickup.x - 13, pickup.y - 13, 26, 26); } else { ctx.beginPath(); ctx.fillStyle = pickup.color; ctx.shadowColor = pickup.color; ctx.shadowBlur = 16; ctx.arc(pickup.x, pickup.y, 10, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; } });
         enemies.forEach(enemy => {
             const renderY = enemy.y - (enemy.airHeight || 0);
             if (enemy.airHeight > 0) { ctx.beginPath(); ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.ellipse(enemy.x, enemy.y + enemy.radius * .6, enemy.radius * 1.25, enemy.radius * .45, 0, 0, Math.PI * 2); ctx.fill(); }
@@ -1326,7 +1351,7 @@
                 ctx.arc(enemy.x, renderY, enemy.radius + 9 + Math.sin(performance.now() / 180) * 2, 0, Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
             }
             ctx.beginPath(); ctx.fillStyle = enemyColor; ctx.shadowColor = enemyColor; ctx.shadowBlur = 15;
-            ctx.arc(enemy.x, renderY, enemy.radius, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+            if (enemy.image?.complete && enemy.image.naturalWidth) ctx.drawImage(enemy.image, enemy.x-enemy.radius, renderY-enemy.radius, enemy.radius*2, enemy.radius*2); else { ctx.arc(enemy.x, renderY, enemy.radius, 0, Math.PI * 2); ctx.fill(); } ctx.shadowBlur = 0;
             ctx.beginPath(); ctx.fillStyle = "#07101a";
             ctx.arc(enemy.x - enemy.radius * .3, renderY - 2, enemy.boss ? 3.5 : 2.4, 0, Math.PI * 2);
             ctx.arc(enemy.x + enemy.radius * .3, renderY - 2, enemy.boss ? 3.5 : 2.4, 0, Math.PI * 2); ctx.fill();
@@ -1404,18 +1429,110 @@
         }
     }
 
-    function spawnEnemy(wave) {
+    function spawnEnemy(wave, selected = null, position = null) {
         const edge = Math.floor(Math.random() * 4);
-        const x = edge === 0 ? -20 : edge === 1 ? arena.width + 20 : Math.random() * arena.width;
-        const y = edge === 2 ? -20 : edge === 3 ? arena.height + 20 : Math.random() * arena.height;
+        const x = position ? position.x : edge === 0 ? -20 : edge === 1 ? arena.width + 20 : Math.random() * arena.width;
+        const y = position ? position.y : edge === 2 ? -20 : edge === 3 ? arena.height + 20 : Math.random() * arena.height;
         const difficulty = difficultySettings();
-        const hpScale = 1 + Math.max(0, wave - 1) * .12;
-        const speedScale = 1 + Math.max(0, wave - 1) * .055;
-        const maxHp = Math.round((45 + Math.random() * 65 + wave * 5) * difficulty.hp * hpScale);
-        enemies.push({ x, y, radius: 11 + Math.min(5, wave), speed: (38 + wave * 5 + Math.random() * 12) * difficulty.speed * speedScale, hp: maxHp, maxHp, air: 0, frozen: 0, burnTime: 0, burnDamage: 0, burnTick: .5, voidTime: 0, voidDamage: 0, voidTick: .5, color: wave > 4 ? "#48d7dd" : "#56b8d5" });
+        const round = (publicArenaContent.waves || []).find(item => Number(item.round) === wave);
+        const hpScale = (1 + Math.max(0, wave - 1) * .12) * Math.max(.25, Number(round?.hpScale) || 1);
+        const speedScale = (1 + Math.max(0, wave - 1) * .055) * Math.max(.25, Number(round?.speedScale) || 1);
+        const custom = selected || ((publicArenaContent.enemies || []).length ? publicArenaContent.enemies[Math.floor(Math.random() * publicArenaContent.enemies.length)] : null);
+        const maxHp = Math.round((custom ? Math.max(1, Number(custom.hp) || 1) : 45 + Math.random() * 65 + wave * 5) * difficulty.hp * hpScale);
+        const enemy = { x, y, radius: custom ? Math.max(6, Number(custom.size) || 14) : 11 + Math.min(5, wave), speed: (custom ? Math.max(5, Number(custom.speed) || 55) : 38 + wave * 5 + Math.random() * 12) * difficulty.speed * speedScale, hp: maxHp, maxHp, air: 0, frozen: 0, burnTime: 0, burnDamage: 0, burnTick: .5, voidTime: 0, voidDamage: 0, voidTick: .5, color: custom?.color || (wave > 4 ? "#48d7dd" : "#56b8d5"), contactDamage: custom ? Math.max(1, Number(custom.damage) || 1) : 10, customName: custom?.name || "", texture: custom?.texture || custom?.icon || "" };
+        if (enemy.texture) { enemy.image = new Image(); enemy.image.src = enemy.texture; }
+        enemies.push(enemy);
     }
 
-    function spawnRiftBrute(wave = Math.floor(elapsed / 15) + 1) {
+    function spawnConfiguredRound(wave) {
+        const config = (publicArenaContent.waves || []).find(item => Number(item.round) === wave);
+        const enemyLimit = Math.max(5, Math.floor(Number(config?.enemyLimit) || arenaRule("enemyLimit", 80)));
+        const spawns = Array.from({ length: Math.min(100, Math.max(0, Number(config?.extraEnemies) || 0)) }, () => ({ kind: "enemy" }));
+        (publicArenaContent.waves || []).forEach(sourceWave => {
+            (sourceWave.placements || []).forEach(placement => {
+                const assignedWave = Math.max(1, Number(placement.wave) || Number(sourceWave.round) || 1);
+                if (assignedWave === wave) spawns.push(placement);
+            });
+        });
+        spawns.forEach(spawn => {
+            if (spawn.kind === "enemy") {
+                if (enemies.length >= enemyLimit) return;
+                const custom = (publicArenaContent.enemies || []).find(item => item.id === spawn.id);
+                const position = Number.isFinite(Number(spawn.x)) && Number.isFinite(Number(spawn.y)) ? { x: Math.max(16, Math.min(arena.width - 16, Number(spawn.x) * arena.width)), y: Math.max(16, Math.min(arena.height - 16, Number(spawn.y) * arena.height)) } : null;
+                spawnEnemy(wave, custom || null, position);
+            } else if (spawn.kind === "boost") {
+                const boost = (publicArenaContent.boosts || []).find(item => item.id === spawn.id);
+                if (!boost) return;
+                const pickup = { ...boost, x: Math.max(16, Math.min(arena.width - 16, Number(spawn.x) * arena.width)), y: Math.max(16, Math.min(arena.height - 16, Number(spawn.y) * arena.height)) };
+                if (pickup.icon) { pickup.iconImage = new Image(); pickup.iconImage.src = pickup.icon; }
+                arenaPickups.push(pickup);
+            }
+        });
+    }
+    function guidedUpgradeEffects(upgrade) {
+        if (Array.isArray(upgrade.effects) && upgrade.effects.length) return upgrade.effects.filter(effect => ["damage", "health", "resistance", "speed", "rapid"].includes(effect.type));
+        const name = String(upgrade.name || "").toLowerCase();
+        if (name.includes("damage")) return [{ type: "damage", value: 1 }];
+        if (name.includes("health")) return [{ type: "health", value: 1 }];
+        if (name.includes("resistance")) return [{ type: "resistance", value: 1 }];
+        if (name.includes("speed")) return [{ type: "speed", value: 1 }];
+        if (name.includes("rapid") || name.includes("attack speed")) return [{ type: "rapid", value: 1 }];
+        return [];
+    }
+    function upgradeEffectLabel(effect) {
+        const value = Math.max(1, Math.min(10, Number(effect.value) || 1));
+        if (effect.type === "damage") return `+${value * 10}% weapon damage`;
+        if (effect.type === "health") return `+${value * 10} maximum health`;
+        if (effect.type === "resistance") return `+${value * 5}% damage resistance`;
+        if (effect.type === "speed") return `+${value * 5}% movement speed`;
+        if (effect.type === "rapid") return `+${value * 5}% attack speed`;
+        return effect.type;
+    }
+    function showRoundUpgradeChoices(wave) {
+        if (!roundUpgradeDialog || !roundUpgradeChoices) return false;
+        const builtInUpgrades = [
+            { id: "arena-damage", name: "damage boost", description: "deal more damage with every weapon", effects: [{ type: "damage", value: 1 }] },
+            { id: "arena-health", name: "extra health", description: "gain 10 maximum health", effects: [{ type: "health", value: 1 }] },
+            { id: "arena-resistance", name: "rift resistance", description: "reduce damage from rift creatures", effects: [{ type: "resistance", value: 1 }] },
+            { id: "arena-speed", name: "swift steps", description: "move faster around the arena", effects: [{ type: "speed", value: 1 }] },
+            { id: "arena-rapid", name: "rapid fire", description: "attack more often", effects: [{ type: "rapid", value: 1 }] }
+        ];
+        const availableUpgrades = [...new Map([...builtInUpgrades, ...(publicArenaContent.upgrades || [])].map(upgrade => [String(upgrade.name || upgrade.id).trim().toLowerCase(), upgrade])).values()];
+        const choices = availableUpgrades.filter(upgrade => {
+            const max = Math.max(0, Number(upgrade.maxPerRun) || 0);
+            return guidedUpgradeEffects(upgrade).length && (!max || (runUpgradePicks[upgrade.id] || 0) < max);
+        }).sort(() => Math.random() - .5).slice(0, 3);
+        if (!choices.length) return false;
+        pendingUpgradeWave = wave;
+        upgradeChoicePending = true;
+        roundUpgradeChoices.replaceChildren();
+        const title = document.getElementById("roundUpgradeTitle");
+        if (title) title.textContent = `round ${wave} upgrade`;
+        choices.forEach(upgrade => {
+            const card = document.createElement("article"); card.className = "arena-upgrade";
+            const heading = document.createElement("h3"); heading.textContent = upgrade.name || "arena upgrade";
+            const description = document.createElement("p"); description.textContent = upgrade.description || guidedUpgradeEffects(upgrade).map(upgradeEffectLabel).join(" · ");
+            const effects = document.createElement("span"); effects.className = "arena-upgrade-preview"; effects.textContent = guidedUpgradeEffects(upgrade).map(upgradeEffectLabel).join(" · ");
+            const button = document.createElement("button"); button.type = "button"; button.className = "primary"; button.textContent = "choose upgrade";
+            button.addEventListener("click", () => {
+                guidedUpgradeEffects(upgrade).forEach(effect => {
+                    const strength = Math.max(1, Math.min(10, Number(effect.value) || 1));
+                    if (effect.type === "damage") runUpgradeLevels.damage += strength;
+                    else if (effect.type === "health") { runUpgradeLevels.health += strength; player.maxHealth += strength * 10; player.health = Math.min(player.maxHealth, player.health + strength * 10); updatePlayerHealth(); }
+                    else runUpgradeLevels[effect.type] = Math.min(effect.type === "resistance" ? 15 : effect.type === "rapid" ? 15 : 99, runUpgradeLevels[effect.type] + strength);
+                });
+                runUpgradePicks[upgrade.id] = (runUpgradePicks[upgrade.id] || 0) + 1;
+                upgradeChoicePending = false; roundUpgradeDialog.hidden = true;
+                gameStatus.textContent = `${upgrade.name || "upgrade"} added for this run`;
+                spawnConfiguredRound(pendingUpgradeWave);
+            });
+            card.append(heading, description, effects, button); roundUpgradeChoices.append(card);
+        });
+        roundUpgradeDialog.hidden = false;
+        return true;
+    }
+
+    function spawnRiftBrute(wave = Math.floor(elapsed / arenaRule("waveLength", 15)) + 1) {
         const edge = Math.floor(Math.random() * 4);
         const x = edge === 0 ? -30 : edge === 1 ? arena.width + 30 : arena.width / 2;
         const y = edge === 2 ? -30 : edge === 3 ? arena.height + 30 : arena.height / 2;
@@ -1424,7 +1541,7 @@
         const baseDamage = Number.isFinite(selectedDamage) ? selectedDamage : 14;
         const bruteScale = 1 + Math.max(0, wave - 1) * .2 + bossesSpawned * .14;
         const speedScale = 1 + Math.max(0, wave - 1) * .055 + bossesSpawned * .025;
-        const maxHp = Math.round(Math.max(320, baseDamage * 26) * difficulty.hp * bruteScale);
+        const maxHp = Math.round(Math.max(320, baseDamage * 26) * difficulty.hp * bruteScale * arenaRule("bossHealthScale", 1));
         enemies.push({ x, y, radius: 27, speed: 34 * difficulty.speed * speedScale, hp: maxHp, maxHp, air: 0, frozen: 0, burnTime: 0, burnDamage: 0, burnTick: .5, voidTime: 0, voidDamage: 0, voidTick: .5, color: "#e847c2", boss: true });
         bossesSpawned += 1;
     }
@@ -1508,7 +1625,7 @@
 
     function weaponFireDelay(seconds) {
         const perk = itemPerk(selectedArenaItem, selectedWeaponRarity());
-        player.fireDelay = seconds * (perk?.id === "reload" ? 1 - perk.value / 100 : 1);
+        player.fireDelay = seconds * (perk?.id === "reload" ? 1 - perk.value / 100 : 1) * Math.max(.25, 1 - arenaBuffStrengths.rapid - runUpgradeLevels.rapid * .05);
     }
 
     function applyWeaponHitPerk(enemy, amount, itemName, rarity) {
@@ -1746,7 +1863,7 @@
 
     function damageEnemy(enemy, amount, color = "#65eaff") {
         if (!enemy || !enemies.includes(enemy)) return;
-        enemy.hp -= amount;
+        enemy.hp -= amount * (1 + arenaBuffStrengths.damage + runUpgradeLevels.damage * .1);
         sparks.push({ x: enemy.x, y: enemy.y, life: .8, color });
         if (enemy.hp <= 0) {
             enemies = enemies.filter(candidate => candidate !== enemy);
@@ -1778,7 +1895,7 @@
     }
 
     function updateArena(dt) {
-        if (loadoutSelectionActive) return;
+        if (loadoutSelectionActive || upgradeChoicePending) return;
         if (artifactRightHeld && cooldownsDisabled() && artifactCanRepeat()) {
             artifactRepeatClock += dt;
             while (artifactRepeatClock >= artifactRepeatInterval) {
@@ -1792,8 +1909,21 @@
         const challenge = currentRunChallenge();
         elapsed += dt;
         updateArenaModeGoal();
-        const wave = Math.floor(elapsed / 15) + 1;
+        let wave = 1;
+        const firstRound = (publicArenaContent.waves || []).find(item => Number(item.round) === 1);
+        let waveEnd = Math.max(5, Number(firstRound?.waveLength) || arenaRule("waveLength", 15));
+        while (wave < 100 && elapsed >= waveEnd) {
+            wave++;
+            const config = (publicArenaContent.waves || []).find(item => Number(item.round) === wave);
+            waveEnd += Math.max(5, Number(config?.waveLength) || arenaRule("waveLength", 15));
+        }
         if (waveLabel.textContent !== String(wave)) waveLabel.textContent = wave;
+        Object.keys(arenaBuffs).forEach(effect => { arenaBuffs[effect] = Math.max(0, arenaBuffs[effect] - dt); if (arenaBuffs[effect] <= 0) arenaBuffStrengths[effect] = 0; });
+        if (!configuredRounds.has(wave)) {
+            configuredRounds.add(wave);
+            if (wave > 1 && showRoundUpgradeChoices(wave)) return;
+            spawnConfiguredRound(wave);
+        }
         const remaining = activeRunEndless ? 0 : Math.max(0, Math.ceil(challenge.seconds - elapsed));
         if (timeLabel.textContent !== String(remaining)) timeLabel.textContent = remaining;
         player.invulnerable = Math.max(0, player.invulnerable - dt);
@@ -1849,9 +1979,10 @@
         playerTrail = playerTrail.filter(point => point.life > 0);
         spawnClock -= dt;
         if (spawnClock <= 0) {
-            spawnEnemy(wave);
-            if (wave >= 3 && Math.random() < .24) spawnEnemy(wave);
-            spawnClock = Math.max(.18, 1.45 / (1 + (wave - 1) * .055) / difficultySettings().spawn);
+            const roundConfig = (publicArenaContent.waves || []).find(item => Number(item.round) === wave);
+            const enemyLimit = Math.max(5, Math.floor(Number(roundConfig?.enemyLimit) || arenaRule("enemyLimit", 80)));
+            if (enemies.length < enemyLimit) { spawnEnemy(wave); if (wave >= 3 && enemies.length < enemyLimit && Math.random() < .24) spawnEnemy(wave); }
+            spawnClock = Math.max(.18, (Number(roundConfig?.spawnInterval) || arenaRule("spawnInterval", 1.45)) / (1 + (wave - 1) * .055) / difficultySettings().spawn);
         }
         if (activeRunMode === "boss-hunt") {
             bossSpawnClock -= dt;
@@ -1871,7 +2002,7 @@
             if (distance < 8) { dx = 0; dy = 0; moveTarget = null; }
         }
         const magnitude = Math.hypot(dx, dy) || 1;
-        const speed = 220 * (ghostTime > 0 ? 1.8 : 1);
+        const speed = 220 * (ghostTime > 0 ? 1.8 : 1) * (1 + arenaBuffStrengths.speed + runUpgradeLevels.speed * .05);
         if (dx || dy) facing = { x: dx / magnitude, y: dy / magnitude };
         player.x = Math.max(player.radius, Math.min(arena.width - player.radius, player.x + dx / magnitude * speed * dt));
         player.y = Math.max(player.radius, Math.min(arena.height - player.radius, player.y + dy / magnitude * speed * dt));
@@ -1936,7 +2067,7 @@
             const contactY = player.y - enemy.y;
             const contactDistance = Math.hypot(contactX, contactY) || 1;
             if (!(enemy.air > 0) && contactDistance < player.radius + enemy.radius && player.invulnerable <= 0) {
-                player.health -= 10 * incomingDamageMultiplier() * difficultySettings().damage; player.invulnerable = 1.15 + arenaUpgrades.resistance * .35;
+                player.health -= (enemy.contactDamage || 10) * incomingDamageMultiplier() * difficultySettings().damage; player.invulnerable = 1.15 + arenaUpgrades.resistance * .35;
                 player.x = Math.max(player.radius, Math.min(arena.width - player.radius, player.x + contactX / contactDistance * 36));
                 player.y = Math.max(player.radius, Math.min(arena.height - player.radius, player.y + contactY / contactDistance * 36));
                 updatePlayerHealth();
@@ -1944,6 +2075,14 @@
             }
         });
         if (!running) return;
+        arenaPickups = arenaPickups.filter(pickup => {
+            if (Math.hypot(pickup.x - player.x, pickup.y - player.y) > player.radius + 12) return true;
+            const strength = Math.max(1, Number(pickup.strength) || 1);
+            if (pickup.effect === "heal") { player.health = Math.min(player.maxHealth, player.health + strength * 10); updatePlayerHealth(); }
+            else if (["damage", "speed", "resistance", "rapid"].includes(pickup.effect)) { arenaBuffs[pickup.effect] = Math.max(arenaBuffs[pickup.effect], Math.max(1, Number(pickup.duration) || 8)); arenaBuffStrengths[pickup.effect] = Math.max(arenaBuffStrengths[pickup.effect], Math.min(.75, strength * .08)); }
+            gameStatus.textContent = `${pickup.name} collected`;
+            return false;
+        });
 
         if (player.fireDelay <= 0 && enemies.length) {
             const target = nearestEnemy();
@@ -2120,8 +2259,9 @@
         bossesDefeated = 0;
         bossSpawnClock = .2;
         const challenge = currentRunChallenge();
-        player.x = arena.width / 2; player.y = arena.height / 2; player.maxHealth = 100 + arenaUpgrades.health * 10; player.health = player.maxHealth; player.invulnerable = 0; player.fireDelay = .25;
-        enemies = []; bolts = []; sparks = []; lightningEffects = []; attackEffects = []; playerTrail = []; elapsed = 0; spawnClock = .5; kills = 0; previousFrame = 0; weaponCombo = 0; whirlwindHitCount = 0;
+        Object.keys(runUpgradeLevels).forEach(key => runUpgradeLevels[key] = 0);
+        player.x = arena.width / 2; player.y = arena.height / 2; player.maxHealth = 100 + arenaUpgrades.health * 10 + runUpgradeLevels.health * 10; player.health = player.maxHealth; player.invulnerable = 0; player.fireDelay = .25;
+            enemies = []; bolts = []; sparks = []; lightningEffects = []; attackEffects = []; playerTrail = []; arenaPickups = []; configuredRounds = new Set(); Object.keys(arenaBuffs).forEach(key => { arenaBuffs[key] = 0; arenaBuffStrengths[key] = 0; }); Object.keys(runUpgradeLevels).forEach(key => runUpgradeLevels[key] = 0); Object.keys(runUpgradePicks).forEach(key => delete runUpgradePicks[key]); upgradeChoicePending = false; pendingUpgradeWave = 0; if (roundUpgradeDialog) roundUpgradeDialog.hidden = true; elapsed = 0; spawnClock = .5; kills = 0; previousFrame = 0; weaponCombo = 0; whirlwindHitCount = 0;
         souls = 100; corruption = 0; ghostTime = 0; abilityCooldown = 0; beaconActive = false; facing = { x: 1, y: 0 };
         keys.clear(); moveTarget = null;
         updatePlayerHealth(); waveLabel.textContent = "1"; killsLabel.textContent = "0"; timeLabel.textContent = activeRunEndless ? "∞" : challenge.seconds;

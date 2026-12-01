@@ -3,6 +3,29 @@
   "project": "Inventory UI",
   "versions": [
     {
+      "version": "3.5.8",
+      "date": "2026-11-30",
+      "title": "the massive content update #2",
+      "status": "published",
+      "summary": "event weeklies now have custom waves and stuff\nicon sizes have been updated",
+      "sections": [
+        {
+          "id": "icons",
+          "type": "changed",
+          "title": "icons",
+          "description": "stat icons have bigger sizes\naffects:\ndamage\nrarity\nmax power\na-effect damage\nseasonal item\nseasonal level",
+          "status": "ready"
+        },
+        {
+          "id": "arena",
+          "type": "changed",
+          "title": "arena",
+          "description": "event weeklies now have updated waves and boosts\ncustom enemies have been added alongside boosts",
+          "status": "ready"
+        }
+      ]
+    },
+    {
       "version": "3.5.7",
       "date": null,
       "title": "the massive content update",
