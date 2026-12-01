@@ -25,7 +25,11 @@ theres ranged stuff
 
 theres.. realities
 
-theres.. enchanting
+theres.. enchanting (only for v2 and v1)
+
+theres.. effects
+
+theres.. resilience
 
 theres.. seasonal events that somehow last shorter than my attention span
 
