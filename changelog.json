@@ -3,6 +3,43 @@
   "project": "Inventory UI",
   "versions": [
     {
+      "version": "3.5.9",
+      "date": "2026-12-05",
+      "title": "v3.5.9",
+      "status": "published",
+      "summary": "mini update",
+      "sections": [
+        {
+          "id": "events",
+          "type": "changed",
+          "title": "events",
+          "description": "updated stardust season",
+          "status": "ready"
+        },
+        {
+          "id": "items",
+          "type": "changed",
+          "title": "items",
+          "description": "energizer of souls icon changed",
+          "status": "ready"
+        },
+        {
+          "id": "wiki",
+          "type": "changed",
+          "title": "wiki",
+          "description": "updated wiki",
+          "status": "ready"
+        },
+        {
+          "id": "size",
+          "type": "notes",
+          "title": "size",
+          "description": "project size reduced\ncleaned up some stuff and deleted some folders",
+          "status": "ready"
+        }
+      ]
+    },
+    {
       "version": "3.5.8.1",
       "date": "2026-11-30",
       "title": "small patch",
@@ -21,29 +58,6 @@
           "type": "changed",
           "title": "volume pos",
           "description": "move volume controls down so song title doesnt overlap with weekly quest",
-          "status": "ready"
-        }
-      ]
-    },
-    {
-      "version": "3.5.8",
-      "date": "2026-11-30",
-      "title": "the massive content update #2",
-      "status": "published",
-      "summary": "event weeklies now have custom waves and stuff\nicon sizes have been updated",
-      "sections": [
-        {
-          "id": "icons",
-          "type": "changed",
-          "title": "icons",
-          "description": "stat icons have bigger sizes\naffects:\ndamage\nrarity\nmax power\na-effect damage\nseasonal item\nseasonal level",
-          "status": "ready"
-        },
-        {
-          "id": "arena",
-          "type": "changed",
-          "title": "arena",
-          "description": "event weeklies now have updated waves and boosts\ncustom enemies have been added alongside boosts",
           "status": "ready"
         }
       ]
@@ -102,6 +116,29 @@
           "type": "added",
           "title": "resilience",
           "description": "resilience is a replacement for protection\nit decreases damaged dealt by enemies by 1% per level\nit has a cap of 75%",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "version": "3.5.8",
+      "date": "2026-11-30",
+      "title": "the massive content update #2",
+      "status": "published",
+      "summary": "event weeklies now have custom waves and stuff\nicon sizes have been updated",
+      "sections": [
+        {
+          "id": "icons",
+          "type": "changed",
+          "title": "icons",
+          "description": "stat icons have bigger sizes\naffects:\ndamage\nrarity\nmax power\na-effect damage\nseasonal item\nseasonal level",
+          "status": "ready"
+        },
+        {
+          "id": "arena",
+          "type": "changed",
+          "title": "arena",
+          "description": "event weeklies now have updated waves and boosts\ncustom enemies have been added alongside boosts",
           "status": "ready"
         }
       ]

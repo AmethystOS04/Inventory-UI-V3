@@ -103,6 +103,13 @@
     --event-panel: #0b162d;
     --event-muted: #e8a5e5;
 }
+#dailyMissions[data-event-theme="stardust"] {
+    --event-accent: #ffd900;
+    --event-glow: rgba(255, 123, 0, 0.3);
+    --event-border: #ad9715;
+    --event-panel: #2d210b;
+    --event-muted: #e8dea5;
+}
 #dailyMissions[data-event-theme] > h3,
 #dailyMissions[data-event-theme] .mission-card h4,
 #dailyMissions[data-event-theme] .mission-reward {
