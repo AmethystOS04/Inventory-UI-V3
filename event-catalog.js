@@ -13,34 +13,6 @@ window.INVENTORY_EVENT_CATALOG = [
         ]
     },
     {
-        "id": "frosting-winter-mv5qedff",
-        "name": "frosting winter",
-        "theme": "winter",
-        "themeColor": "#b8fff1",
-        "start": "2026-12-10T21:54:00.000Z",
-        "end": "2026-12-16T05:00:00.000Z",
-        "items": [
-            "Blue Crucible",
-            "Frost Slayer",
-            "Shivering Bow",
-            "Winter's Touch"
-        ]
-    },
-    {
-        "id": "voiding-age-mv5qf9kt",
-        "name": "voiding age",
-        "theme": "auto",
-        "themeColor": "",
-        "start": "2027-01-06T21:55:00.000Z",
-        "end": "2027-01-14T21:55:00.000Z",
-        "items": [
-            "Crucible",
-            "The End Crystal's Beam",
-            "The Starless Night",
-            "Void Stabilizer"
-        ]
-    },
-    {
         "id": "staring-space-mv5qh7oy",
         "name": "starring space",
         "theme": "auto",
@@ -81,36 +53,6 @@ window.INVENTORY_EVENT_CATALOG = [
         ]
     },
     {
-        "id": "amethyst-clustering-mv5r2h27",
-        "name": "amethyst clustering",
-        "theme": "amethyst",
-        "themeColor": "#5900ff",
-        "start": "2026-11-06T22:13:00.000Z",
-        "end": "2026-11-09T22:14:00.000Z",
-        "items": [
-            "Amethyst Spear",
-            "Huge Amethyst Cluster",
-            "Medium Amethyst Bud",
-            "Smol Amethyst Shard"
-        ]
-    },
-    {
-        "id": "lightning-mvxbu24r",
-        "name": "Lightning",
-        "theme": "lightning",
-        "themeColor": "#ffbb00",
-        "start": "2026-11-26T05:23:00.000Z",
-        "end": "2026-11-28T11:23:00.000Z",
-        "items": [
-            "Electric Hammer V1",
-            "Electric Hammer V2",
-            "Lightning Rod (MCDII)",
-            "Stormlander",
-            "Stormlander V2",
-            "Thundering Quiver"
-        ]
-    },
-    {
         "id": "deep-dark-mv5q9qqp",
         "name": "deep dark",
         "theme": "deepdarkv2",
@@ -132,6 +74,34 @@ window.INVENTORY_EVENT_CATALOG = [
             "Slaymore",
             "Soul Reaper",
             "Twilight Dagger"
+        ]
+    },
+    {
+        "id": "voiding-age-mv5qf9kt",
+        "name": "voiding age",
+        "theme": "auto",
+        "themeColor": "",
+        "start": "2027-01-06T21:55:00.000Z",
+        "end": "2027-01-14T21:55:00.000Z",
+        "items": [
+            "Crucible",
+            "The End Crystal's Beam",
+            "The Starless Night",
+            "Void Stabilizer"
+        ]
+    },
+    {
+        "id": "amethyst-clustering-mv5r2h27",
+        "name": "amethyst clustering",
+        "theme": "amethyst",
+        "themeColor": "#5900ff",
+        "start": "2026-11-06T22:13:00.000Z",
+        "end": "2026-11-09T22:14:00.000Z",
+        "items": [
+            "Amethyst Spear",
+            "Huge Amethyst Cluster",
+            "Medium Amethyst Bud",
+            "Smol Amethyst Shard"
         ]
     },
     {
@@ -207,18 +177,33 @@ window.INVENTORY_EVENT_CATALOG = [
         ]
     },
     {
-        "id": "ass-mwk0aplx",
-        "name": "ASS",
-        "theme": "ass",
-        "themeColor": "#9900ff",
-        "start": "2027-02-24T01:20:00.000Z",
-        "end": "2027-03-03T01:21:00.000Z",
+        "id": "frosting-winter-mv5qedff",
+        "name": "frosting winter",
+        "theme": "winter",
+        "themeColor": "#b8fff1",
+        "start": "2026-12-10T21:54:00.000Z",
+        "end": "2026-12-16T05:00:00.000Z",
         "items": [
-            "Amethyst Spear (ASS)",
-            "Corrupted Blade (ASS)",
-            "Energizer of Souls",
-            "Log Stick (ASS)",
-            "The End Crystal's Beam (ASS)"
+            "Blue Crucible",
+            "Frost Slayer",
+            "Shivering Bow",
+            "Winter's Touch"
+        ]
+    },
+    {
+        "id": "lightning-mvxbu24r",
+        "name": "Lightning",
+        "theme": "lightning",
+        "themeColor": "#ffbb00",
+        "start": "2026-11-26T05:23:00.000Z",
+        "end": "2026-11-28T11:23:00.000Z",
+        "items": [
+            "Electric Hammer V1",
+            "Electric Hammer V2",
+            "Lightning Rod (MCDII)",
+            "Stormlander",
+            "Stormlander V2",
+            "Thundering Quiver"
         ]
     },
     {
@@ -230,6 +215,21 @@ window.INVENTORY_EVENT_CATALOG = [
         "end": "2026-12-10T03:03:00.000Z",
         "items": [
             "Yellow Crucible"
+        ]
+    },
+    {
+        "id": "ass-mwk0aplx",
+        "name": "ASS",
+        "theme": "ass",
+        "themeColor": "#9900ff",
+        "start": "2027-02-24T01:20:00.000Z",
+        "end": "2027-03-03T01:21:00.000Z",
+        "items": [
+            "Amethyst Spear (ASS)",
+            "Corrupted Blade (ASS)",
+            "Energizer of Souls (ASS)",
+            "Log Stick (ASS)",
+            "The End Crystal's Beam (ASS)"
         ]
     }
 ];
@@ -283,6 +283,11 @@ window.INVENTORY_EVENT_PRESETS = [
         "id": "ransom",
         "name": "ransom",
         "color": "#cd1818"
+    },
+    {
+        "id": "stardust",
+        "name": "stardust",
+        "color": "#ffd500"
     },
     {
         "id": "thunder",
