@@ -7,11 +7,13 @@
     const ctx = canvas.getContext("2d");
     const weaponPicker = document.getElementById("openWorldWeapon");
     const artifactPicker = document.getElementById("openWorldArtifact");
+    const characterimagepicker = document.getElementById("openworldcharacterimage");
     const areaLabel = document.getElementById("openWorldArea");
     const healthLabel = document.getElementById("openWorldHealth");
     const defeatedLabel = document.getElementById("openWorldDefeated");
     const soulsLabel = document.getElementById("openWorldSouls");
     const noticeLabel = document.getElementById("openWorldNotice");
+    const characterLabel = document.getElementById("openWorldCharacter");
     const areaNames = ["amethyst grove", "crystal hollow", "rift ruins", "nether", "the end", "sift"];
     const regionWidth = canvas.width;
     const worldWidth = regionWidth * areaNames.length;
@@ -19,6 +21,7 @@
     const player = { x: 560, y: worldHeight / 2, radius: 22, health: 100, maxHealth: 100, speed: 230, facing: 0 };
     const keys = new Set();
     const images = new Map();
+    let selectedcharacterimage = null;
     const sculkerClawSprites = ["SculkerClaw1.png", "SculkerClaw2.png"].map(src => {
         const image = new Image();
         image.src = src;
@@ -384,10 +387,17 @@
         ctx.ellipse(x, y + 13, 21, 10, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = cloakTime > 0 ? .42 : 1;
-        ctx.fillStyle = "#253b50"; ctx.beginPath(); ctx.moveTo(x - 13, y - 9); ctx.lineTo(x + 13, y - 9); ctx.lineTo(x + 15, y + 12); ctx.lineTo(x, y + 20); ctx.lineTo(x - 15, y + 12); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#47b9cb"; ctx.fillRect(x - 11, y - 7, 22, 15);
-        ctx.fillStyle = "#d8b58d"; ctx.beginPath(); ctx.arc(x, y - 13, 9, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#32243a"; ctx.fillRect(x - 9, y - 18, 18, 6);
+        if (selectedcharacterimage?.complete && selectedcharacterimage.naturalWidth) {
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(selectedcharacterimage, x - 21, y - 27, 42, 52);
+            ctx.restore();
+        } else {
+            ctx.fillStyle = "#253b50"; ctx.beginPath(); ctx.moveTo(x - 13, y - 9); ctx.lineTo(x + 13, y - 9); ctx.lineTo(x + 15, y + 12); ctx.lineTo(x, y + 20); ctx.lineTo(x - 15, y + 12); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = "#47b9cb"; ctx.fillRect(x - 11, y - 7, 22, 15);
+            ctx.fillStyle = "#d8b58d"; ctx.beginPath(); ctx.arc(x, y - 13, 9, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#32243a"; ctx.fillRect(x - 9, y - 18, 18, 6);
+        }
         const weaponImage = imageFor(selectedWeapon);
         if (selectedWeapon?.name.trim().toLowerCase() === "sculker claws") {
             sculkerClawSprites.forEach((image, index) => {
@@ -1107,6 +1117,43 @@
         keys.clear();
         openButton.focus();
     }
+
+    function loadcharacterimage(src) {
+        if (!src) return;
+        const image = new Image();
+        image.onload = () => { selectedcharacterimage = image; };
+        image.onerror = () => setNotice("the character image could not be loaded");
+        image.src = src;
+    }
+
+    loadcharacterimage(localStorage.getItem("openworldcharacterimagev1"));
+    characterimagepicker.addEventListener("change", () => {
+        const file = characterimagepicker.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) {
+            setNotice("choose an image file under 2 mb");
+            characterimagepicker.value = "";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            const src = String(reader.result || "");
+            const image = new Image();
+            image.onload = () => {
+                selectedcharacterimage = image;
+                try {
+                    localStorage.setItem("openworldcharacterimagev1", src);
+                    setNotice("character image saved");
+                } catch {
+                    setNotice("character image selected but could not be saved");
+                }
+            };
+            image.onerror = () => setNotice("the selected image could not be loaded");
+            image.src = src;
+        };
+        reader.onerror = () => setNotice("the selected image could not be read");
+        reader.readAsDataURL(file);
+    });
 
     openButton.addEventListener("click", openWorld);
     document.getElementById("closeOpenWorld").addEventListener("click", closeWorld);

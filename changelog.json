@@ -3,6 +3,29 @@
   "project": "Inventory UI",
   "versions": [
     {
+      "version": "3.6.1",
+      "date": "2026-12-06",
+      "title": "v3.6.1",
+      "status": "published",
+      "summary": "mini update\n",
+      "sections": [
+        {
+          "id": "open-world",
+          "type": "changed",
+          "title": "open world",
+          "description": "added the option to change your character via image",
+          "status": "ready"
+        },
+        {
+          "id": "the-archives",
+          "type": "added",
+          "title": "The Archives",
+          "description": "view and vist the last **2 versions** of inv ui\nalso has:\nreality selector\nand volume controls",
+          "status": "ready"
+        }
+      ]
+    },
+    {
       "version": "3.6.0",
       "date": "2026-12-05",
       "title": "v3.6.0",
