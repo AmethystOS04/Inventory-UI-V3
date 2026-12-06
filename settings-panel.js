@@ -1,6 +1,7 @@
 (() => {
     const panel = document.querySelector('.portal-panel');
     if (!panel || document.getElementById('openSettingsPanel')) return;
+    const musicControls = document.getElementById('musicControls') || panel;
 
     const keys = {
         animations: 'inventoryUnlockAnimationsEnabledV1',
@@ -8,14 +9,17 @@
         reducedMotion: 'inventoryReducedMotionV1',
         fullNames: 'inventoryBalanceFullNamesV1',
         itemSort: 'inventoryItemSortModeV1',
-        badgeView: 'inventoryBadgeViewModeV1'
+        badgeView: 'inventoryBadgeViewModeV1',
+        missionsVisible: 'inventoryDailyMissionsVisibleV1',
+        weeklyVisible: 'inventoryWeeklyChallengeVisibleV1',
+        openWorldMap: 'inventoryOpenWorldMinimapV1'
     };
 
     const button = document.createElement('button');
     button.id = 'openSettingsPanel';
     button.type = 'button';
     button.textContent = 'settings';
-    panel.append(button);
+    musicControls.append(button);
 
     const wikiButton = document.createElement('a');
     wikiButton.id = 'openInventoryWiki';
@@ -36,6 +40,10 @@
         <label><input type="checkbox" data-setting="compact"><span><strong>compact item tiles</strong><small>fit more items in the item list</small></span></label>
         <label><input type="checkbox" data-setting="reducedMotion"><span><strong>reduce motion effects</strong><small>shorten animations and transitions across the page</small></span></label>
         <label><input type="checkbox" data-setting="fullNames"><span><strong>show full balance names</strong><small>use names like thousand instead of k</small></span></label>
+        <label><input type="checkbox" data-setting="missionsVisible"><span><strong>show daily missions</strong><small>show or hide the daily mission cards</small></span></label>
+        <label><input type="checkbox" data-setting="weeklyVisible"><span><strong>show weekly challenge</strong><small>show or hide the weekly challenge card</small></span></label>
+        <label><input type="checkbox" data-setting="openWorldMap"><span><strong>show open-world minimap</strong><small>show or hide the generated world map</small></span></label>
+        <label><input type="checkbox" id="settingsMusicLoop"><span><strong>loop the current song</strong><small>repeat the selected song continuously</small></span></label>
         <label class="settings-choice"><span><strong>remember item filter</strong><small>keep this filter after you reload</small></span><select id="settingsItemSort" aria-label="remembered item filter"><option value="all">normal order</option><option value="rarity">rarity, a to z</option><option value="unlocked">unlocked</option><option value="locked">locked</option><option value="seasonal">seasonal</option><option value="regular">normal items</option></select></label>
         <label class="settings-choice"><span><strong>badge layout</strong><small>choose the default badge list style</small></span><select id="settingsBadgeView" aria-label="badge panel layout"><option value="grid">grid</option><option value="list">list</option></select></label>
         <label class="settings-choice"><span><strong>music volume</strong><small>adjust the inventory music</small></span><input id="settingsMusicVolume" type="range" min="0" max="100" value="50"><output id="settingsMusicVolumeValue">50%</output></label>`;
@@ -56,6 +64,8 @@
         #inventorySettingsDialog .settings-choice select{max-width:185px;padding:7px;border:1px solid #49385b;border-radius:7px;color:inherit;background:#0d0a13}
         #inventorySettingsDialog input[type=range]{max-width:150px;accent-color:var(--reality-accent,#ff00ff)}
         #inventorySettingsDialog output{min-width:38px;color:var(--reality-accent-2,#70eaff);text-align:right}
+        .inventory-hide-daily-missions #dailyMissions{display:none!important}
+        .inventory-hide-weekly-challenge #weeklyChallenge{display:none!important}
         .inventory-compact-items .items{grid-template-columns:repeat(5,56px)!important;gap:7px!important}
         .inventory-compact-items .item{width:56px;height:56px}
         .inventory-reduced-motion *, .inventory-reduced-motion *::before, .inventory-reduced-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -71,6 +81,8 @@
         document.body.classList.toggle('inventory-compact-items', checkboxes.compact.checked);
         document.body.classList.toggle('inventory-reduced-motion', checkboxes.reducedMotion.checked);
         document.querySelector('.balance-container')?.classList.toggle('balance-full-names', checkboxes.fullNames.checked);
+        document.body.classList.toggle('inventory-hide-daily-missions', !checkboxes.missionsVisible.checked);
+        document.body.classList.toggle('inventory-hide-weekly-challenge', !checkboxes.weeklyVisible.checked);
         window.refreshInventoryBalances?.();
     }
 
@@ -78,16 +90,28 @@
     checkboxes.compact.checked = localStorage.getItem(keys.compact) === 'true';
     checkboxes.reducedMotion.checked = localStorage.getItem(keys.reducedMotion) === 'true';
     checkboxes.fullNames.checked = localStorage.getItem(keys.fullNames) === 'true';
+    checkboxes.missionsVisible.checked = localStorage.getItem(keys.missionsVisible) !== 'false';
+    checkboxes.weeklyVisible.checked = localStorage.getItem(keys.weeklyVisible) !== 'false';
+    checkboxes.openWorldMap.checked = localStorage.getItem(keys.openWorldMap) !== 'false';
     itemSort.value = localStorage.getItem(keys.itemSort) || document.getElementById('itemSort')?.value || 'all';
     badgeView.value = localStorage.getItem(keys.badgeView) === 'list' ? 'list' : 'grid';
     const existingVolume = document.getElementById('volumeSlider');
     musicVolume.value = existingVolume?.value || localStorage.getItem('inventoryMusicVolumeV1') || '50';
     musicVolumeValue.value = `${musicVolume.value}%`;
     apply();
+    const musicLoop = dialog.querySelector('#settingsMusicLoop');
+    const loopButton = document.getElementById('toggleSongLoop');
+    musicLoop.checked = loopButton?.getAttribute('aria-pressed') === 'true';
+    musicLoop.addEventListener('change', () => {
+        if (!loopButton) return;
+        const enabled = loopButton.getAttribute('aria-pressed') === 'true';
+        if (enabled !== musicLoop.checked) loopButton.click();
+    });
 
     for (const [name, input] of Object.entries(checkboxes)) {
         input.addEventListener('change', () => {
             localStorage.setItem(keys[name], String(input.checked));
+            if (name === 'openWorldMap') localStorage.setItem(keys.openWorldMap, String(input.checked));
             apply();
         });
     }

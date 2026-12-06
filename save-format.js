@@ -7,6 +7,7 @@
         inventoryBadgesUnlockedV1: "string-array",
         inventoryAdminLockedBadgesV1: "string-array",
         inventoryBadgeRewardsClaimedV1: "string-array",
+        badgeActionProgressV1: "object",
         eventItemHistoryV1: "names",
         starterWeapon: "text",
         starterClaimed: "boolean",
@@ -16,6 +17,7 @@
         weeklyChallengeV1: "object",
         riftArenaUpgradesV1: "object",
         inventoryItemImbuementsV1: "object",
+        inventorySavedLoadoutsV1: "object-array",
         reality: "text",
         inventoryMusicVolumeV1: "volume"
     };
@@ -61,6 +63,10 @@
                     if (value != null && (typeof value !== "object" || Array.isArray(value))) throw new Error(`${key} must be an object`);
                     data[key] = value ?? null;
                     break;
+                case "object-array":
+                    if (value != null && (!Array.isArray(value) || value.some(entry => !entry || typeof entry !== "object" || Array.isArray(entry)))) throw new Error(`${key} must be a list of saved entries`);
+                    data[key] = value ?? [];
+                    break;
                 case "volume": {
                     if (value == null) { data[key] = null; break; }
                     const number = Number(value);
@@ -86,7 +92,7 @@
     function readStored(key) {
         const raw = localStorage.getItem(key);
         if (raw == null) return null;
-        if (["ownedItemsV2", "inventoryBadgesUnlockedV1", "inventoryAdminLockedBadgesV1", "inventoryBadgeRewardsClaimedV1", "eventItemHistoryV1", "dailyMissionsV1", "eventMissionProgressV1", "weeklyChallengeV1", "riftArenaUpgradesV1", "inventoryItemImbuementsV1"].includes(key)) {
+        if (["ownedItemsV2", "inventoryBadgesUnlockedV1", "inventoryAdminLockedBadgesV1", "inventoryBadgeRewardsClaimedV1", "eventItemHistoryV1", "dailyMissionsV1", "eventMissionProgressV1", "weeklyChallengeV1", "riftArenaUpgradesV1", "inventoryItemImbuementsV1", "inventorySavedLoadoutsV1", "badgeActionProgressV1"].includes(key)) {
             try { return JSON.parse(raw); } catch { return null; }
         }
         if (["ap", "mp", "stardust", "inventoryMusicVolumeV1"].includes(key)) {
@@ -109,7 +115,7 @@
             const value = clean[key];
             if (value == null || (key === "starterWeapon" && !value) || (["starterClaimed", "eventItemsRelockedV3"].includes(key) && !value)) {
                 storage.removeItem(key);
-            } else if (["ownedItemsV2", "inventoryBadgesUnlockedV1", "inventoryAdminLockedBadgesV1", "inventoryBadgeRewardsClaimedV1", "eventItemHistoryV1", "dailyMissionsV1", "eventMissionProgressV1", "weeklyChallengeV1", "riftArenaUpgradesV1", "inventoryItemImbuementsV1"].includes(key)) {
+            } else if (["ownedItemsV2", "inventoryBadgesUnlockedV1", "inventoryAdminLockedBadgesV1", "inventoryBadgeRewardsClaimedV1", "eventItemHistoryV1", "dailyMissionsV1", "eventMissionProgressV1", "weeklyChallengeV1", "riftArenaUpgradesV1", "inventoryItemImbuementsV1", "inventorySavedLoadoutsV1", "badgeActionProgressV1"].includes(key)) {
                 storage.setItem(key, JSON.stringify(value));
             } else {
                 storage.setItem(key, String(value));

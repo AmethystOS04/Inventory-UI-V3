@@ -17,6 +17,11 @@
         #saveDataDialog h2 { margin:0; color:var(--reality-accent,#ff00ff); }
         #saveDataDialog p { color:var(--reality-muted,#aaa); font-size:13px; }
         .save-data-actions { display:flex; flex-wrap:wrap; gap:8px; }
+        .save-profiles { display:grid; grid-template-columns:minmax(0,1fr) repeat(3,auto); gap:8px; align-items:center; margin:14px 0; padding:12px; border:1px solid color-mix(in srgb,var(--reality-border,#00f7ff) 25%,transparent); border-radius:10px; }
+        .save-profiles h3 { grid-column:1/-1; margin:0; color:var(--reality-accent-2,#70eaff); }
+        .save-profiles select, .save-profiles input { min-width:0; padding:8px; border:1px solid #49385b; border-radius:7px; color:inherit; background:#0d0a13; }
+        .save-profiles input { grid-column:1/-1; }
+        .save-profiles button { border:1px solid var(--reality-border,#00f7ff); border-radius:8px; padding:8px 10px; color:var(--reality-accent-2,#70eaff); background:var(--reality-panel,#15121d); font:inherit; cursor:pointer; }
         .save-export-note { margin:14px 0 8px; padding:12px; border:1px solid color-mix(in srgb,var(--reality-accent,#ff00ff) 45%,transparent); border-radius:10px; background:color-mix(in srgb,var(--reality-accent,#ff00ff) 9%,transparent); color:var(--reality-text,#fff) !important; text-align:center; }
         .save-export-actions { display:flex; justify-content:center; }
         #importPlayerSaveInput { display:none; }
@@ -32,7 +37,7 @@
         #resetPlayerSave:hover { background:rgba(160,24,62,.42); }
         #resetPlayerSave:focus-visible { outline:2px solid #ff9ab2; outline-offset:3px; }
         #saveDataStatus { min-height:20px; color:var(--reality-accent-2,#70eaff); }
-        @media(max-width:600px) { #openSaveDataPanel { right:194px; } }
+        @media(max-width:600px) { #openSaveDataPanel { right:194px; } .save-profiles{grid-template-columns:1fr 1fr}.save-profiles select,.save-profiles h3{grid-column:1/-1} }
     `;
     document.head.appendChild(style);
 
@@ -53,6 +58,7 @@
             <button id="resetPlayerSave" type="button">reset save</button>
         </div>
         <p class="save-export-note">if you want your save edited dm amethystos04 on discord OR if uou cant use discord gmail me at amethystos04mc@gmail.com</p>
+        <div class="save-profiles"><h3>local profiles</h3><select id="playerProfileSelect" aria-label="saved player profiles"><option value="">no profiles saved</option></select><button id="loadPlayerProfile" type="button">load</button><button id="deletePlayerProfile" type="button">delete</button><input id="playerProfileName" type="text" maxlength="48" placeholder="profile name" aria-label="new save profile name"><button id="savePlayerProfile" type="button">save current as profile</button><button id="createBlankPlayerProfile" type="button">create blank profile</button></div>
         <div class="save-export-actions"><button id="exportPlayerSave" type="button">export save</button></div>
         <p id="saveDataStatus" role="status" aria-live="polite"></p>
     `;
@@ -61,6 +67,74 @@
     openButton.addEventListener("click", () => dialog.showModal());
     document.getElementById("closeSaveDataPanel").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    const profileKey = "inventoryPlayerProfilesV1";
+    const profileSelect = document.getElementById("playerProfileSelect");
+    const profileStatus = document.getElementById("saveDataStatus");
+    function readProfiles() {
+        try { const value = JSON.parse(localStorage.getItem(profileKey) || "[]"); return Array.isArray(value) ? value : []; }
+        catch { return []; }
+    }
+    function renderProfiles(selected = profileSelect.value) {
+        const profiles = readProfiles();
+        profileSelect.replaceChildren(new Option(profiles.length ? "choose profile" : "no profiles saved", ""), ...profiles.map(profile => new Option(profile.name, profile.name)));
+        if (profiles.some(profile => profile.name === selected)) profileSelect.value = selected;
+    }
+    renderProfiles();
+    document.getElementById("savePlayerProfile").addEventListener("click", () => {
+        const nameField = document.getElementById("playerProfileName");
+        const name = nameField.value.trim();
+        if (!name) { profileStatus.textContent = "enter a profile name first"; nameField.focus(); return; }
+        try {
+            const profiles = readProfiles();
+            const profile = { name, savedAt: new Date().toISOString(), data: window.InventorySaveFormat.capture().data };
+            const index = profiles.findIndex(entry => entry.name.toLowerCase() === profile.name.toLowerCase());
+            if (index < 0) profiles.push(profile);
+            else profiles[index] = profile;
+            localStorage.setItem(profileKey, JSON.stringify(profiles));
+            renderProfiles(profile.name);
+            nameField.value = "";
+            profileStatus.textContent = `profile ${profile.name} saved`;
+        } catch (error) {
+            profileStatus.textContent = error.message || "could not save this profile";
+        }
+    });
+    document.getElementById("createBlankPlayerProfile").addEventListener("click", () => {
+        const nameField = document.getElementById("playerProfileName");
+        const name = nameField.value.trim();
+        if (!name) { profileStatus.textContent = "enter a profile name first"; nameField.focus(); return; }
+        try {
+            const profiles = readProfiles();
+            if (profiles.some(entry => entry.name.toLowerCase() === name.toLowerCase())) {
+                profileStatus.textContent = "a profile with that name already exists";
+                return;
+            }
+            const blankData = window.InventorySaveFormat.normalizeData({});
+            profiles.push({ name, savedAt: new Date().toISOString(), data: blankData });
+            localStorage.setItem(profileKey, JSON.stringify(profiles));
+            renderProfiles(name);
+            nameField.value = "";
+            profileStatus.textContent = `blank profile ${name} created · your current save was not changed`;
+        } catch (error) {
+            profileStatus.textContent = error.message || "could not create a blank profile";
+        }
+    });
+    document.getElementById("loadPlayerProfile").addEventListener("click", () => {
+        const profile = readProfiles().find(entry => entry.name === profileSelect.value);
+        if (!profile) { profileStatus.textContent = "choose a profile to load"; return; }
+        if (!window.confirm(`replace the current save with profile ${profile.name}?`)) return;
+        try {
+            window.InventorySaveFormat.write(profile.data);
+            profileStatus.textContent = "profile loaded · reloading the inventory";
+            window.setTimeout(() => location.reload(), 500);
+        } catch (error) { profileStatus.textContent = error.message || "could not load that profile"; }
+    });
+    document.getElementById("deletePlayerProfile").addEventListener("click", () => {
+        if (!profileSelect.value) return;
+        const profiles = readProfiles().filter(entry => entry.name !== profileSelect.value);
+        localStorage.setItem(profileKey, JSON.stringify(profiles));
+        renderProfiles();
+        profileStatus.textContent = "profile deleted";
+    });
     document.getElementById("resetPlayerSave").addEventListener("click", () => {
         const confirmation = window.prompt(
             "This will permanently reset all player progress stored in this save. Export a backup first if you may want to restore it later.\n\nType RESET to confirm"

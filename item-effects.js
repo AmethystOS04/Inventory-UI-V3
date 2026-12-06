@@ -18,8 +18,9 @@
         projectile: ["Staff of Terror", "Orb of Dominance"],
         artifact: [
             "Void Stabilizer", "Flaming Quiver", "Ghost Cloak", "Thundering Quiver", "Updraft Tome",
-            "Corrupted Beacon (MCDII)", "Lightning Rod (MCDII)", "Firework Arrow (MCDII)",
-            "Fireworks Arrow (MCD I)"
+            "Corrupted Beacon", "Corrupted Beacon (MCDII)", "Lightning Rod", "Lightning Rod (MCDII)",
+            "Firework Arrow", "Firework Arrow (MCDII)", "Fireworks Arrow (MCD I)", "Firework Arrow (MCD I)",
+            "Fireworks Arrow (MCDII)"
         ]
     };
     const itemTypes = new Map(Object.entries(itemTypeGroups).flatMap(([type, names]) => names.map(name => [normalizeName(name), type])));
@@ -34,19 +35,19 @@
         common: { multiplier: 1 }, rare: { multiplier: 1 }, epic: { multiplier: 1 }, unique: { multiplier: 1 },
         seasonal: { multiplier: 1 }, pixel: { multiplier: 1 }, forgotten: { multiplier: 1 }, terror: { multiplier: 1 },
         dark: { multiplier: 1 }, none: { multiplier: 1 }, artifact: { multiplier: 1 },
-        magma: { multiplier: 1.2, effect: "burns targets for 3 seconds after a hit" },
-        flamed: { multiplier: 1.2, effect: "burns targets for 3 seconds after a hit" },
-        flame: { multiplier: 1.2, effect: "burns targets for 3 seconds after a hit" },
-        "magma+flamed": { multiplier: 1.2, effect: "burns targets for 3 seconds after a hit" },
-        gravity: { multiplier: 1, effect: "pulls nearby enemies toward the hit target" },
-        shadow: { multiplier: 1.1, effect: "grants 3.5 seconds of ghost mode on hit" },
-        void: { multiplier: 1.2, effect: "applies void damage over time for 3 seconds" },
-        "void+": { multiplier: 1.35, effect: "applies stronger void damage over time for 7 seconds" },
-        "void plus": { multiplier: 1.35, effect: "applies stronger void damage over time for 7 seconds" },
-        frozen: { multiplier: 1.2, effect: "slows targets for 4 seconds" },
-        electric: { multiplier: 1.15, effect: "chains lightning to nearby enemies" },
+        magma: { multiplier: 1.2, behavior: "burn", duration: 3, damageRate: .12, effect: "burns targets for 3 seconds after a hit" },
+        flamed: { multiplier: 1.2, behavior: "burn", duration: 3, damageRate: .12, effect: "burns targets for 3 seconds after a hit" },
+        flame: { multiplier: 1.2, behavior: "burn", duration: 3, damageRate: .12, effect: "burns targets for 3 seconds after a hit" },
+        "magma+flamed": { multiplier: 1.2, behavior: "burn", duration: 3, damageRate: .12, effect: "burns targets for 3 seconds after a hit" },
+        gravity: { multiplier: 1, behavior: "gravity", effect: "pulls nearby enemies toward the hit target" },
+        shadow: { multiplier: 1.1, behavior: "shadow", duration: 3.5, effect: "grants 3.5 seconds of ghost mode on hit" },
+        void: { multiplier: 1.2, behavior: "void", duration: 3, damageRate: .18, effect: "applies void damage over time for 3 seconds" },
+        "void+": { multiplier: 1.35, behavior: "void", duration: 7, damageRate: .28, effect: "applies stronger void damage over time for 7 seconds" },
+        "void plus": { multiplier: 1.35, behavior: "void", duration: 7, damageRate: .28, effect: "applies stronger void damage over time for 7 seconds" },
+        frozen: { multiplier: 1.2, behavior: "frozen", duration: 4, effect: "slows targets for 4 seconds" },
+        electric: { multiplier: 1.15, behavior: "electric", effect: "chains lightning to nearby enemies" },
         special: { multiplier: 1.5 }, divine: { multiplier: 2.5 }, mystical: { multiplier: 2.5 },
-        mythical: { multiplier: 2.5 }, dominance: { multiplier: 8, effect: "hits deal double damage to nearby enemies" }
+        mythical: { multiplier: 2.5 }, dominance: { multiplier: 8, behavior: "dominance", effect: "hits deal double damage to nearby enemies" }
     };
     const perkPools = {
         melee: [
@@ -76,7 +77,7 @@
         return { type, ...typeDefinitions[type] };
     }
     function rarityTier(rarity) {
-        const value = rarityDefinitions[String(rarity || "").normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim()]?.multiplier ?? 1;
+        const value = rarityDefinitions[String(rarity || "").normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s*\+\s*/g, "+").replace(/\s+/g, " ").trim()]?.multiplier ?? 1;
         return value >= 2.5 ? 3 : value >= 1.35 ? 2 : 1;
     }
     function getPerk(name, rarity) {
@@ -90,13 +91,17 @@
         const base = pool[(seed >>> 0) % pool.length];
         return { ...base, type, tier, value: base.values[tier - 1] };
     }
+    function getRarityEffect(rarity) {
+        const normalized = String(rarity || "").normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s*\+\s*/g, "+").replace(/\s+/g, " ").trim();
+        return rarityDefinitions[normalized] || null;
+    }
     function resolve(name, rarity) {
         const classification = classify(name);
         const entries = [{ icon: classification.icon, title: classification.title, description: classification.description }];
         const perk = getPerk(name, rarity);
         if (perk) entries.push({ icon: perk.icon, title: `${perk.title} ${perk.value}%`, description: perk.text, perk: true });
         const normalizedRarity = String(rarity || "").normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
-        const rarityEffect = rarityDefinitions[normalizedRarity];
+        const rarityEffect = getRarityEffect(normalizedRarity);
         if (classification.type !== "artifact" && rarityEffect) {
             const multiplier = Number(rarityEffect.multiplier ?? 1);
             const damageText = multiplier === 1 ? "uses the item's listed damage" : `arena weapon damage is multiplied by ${multiplier}`;
@@ -130,5 +135,5 @@
         }));
         panel.hidden = false;
     }
-    window.InventoryItemEffects = Object.freeze({ classify, resolve, render, getPerk, rarityTier, knownItemCount: itemTypes.size });
+    window.InventoryItemEffects = Object.freeze({ classify, resolve, render, getPerk, getRarityEffect, rarityTier, knownItemCount: itemTypes.size });
 })();
