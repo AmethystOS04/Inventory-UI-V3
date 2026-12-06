@@ -1,0 +1,573 @@
+<title>Archived Versions - Inventory UI V3</title>
+<link href="resilience.png" rel="icon">
+<style>
+    body { background: #1c1c1c; color: #ffffff; font-family: sans-serif; }
+
+    .info-panel {
+    flex: 1;
+    background: var(--reality-info-panel, #14141c);
+    transition: background-color 600ms ease;
+    border-radius: 15px;
+    border-color:#aca9bd;
+    padding: 15px;
+    height: 658px;
+    width: 139px;
+
+    position: relative;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #4c26a5 #24102f;
+    isolation: isolate;
+    z-index: 1;
+}
+    .portal-panel h3{
+    margin:0 0 14px;
+    color:#fff;
+    text-shadow:0 0 10px #ff00ea;
+}
+#musicControls {
+    position:relative;
+    z-index:3;
+    width:min(330px, 100%);
+    max-width:330px;
+    box-sizing:border-box;
+}
+#musicControls .volume-slider-container {
+    width:100%;
+    min-width:0;
+    margin-top:0;
+    gap:8px;
+}
+#musicControls #volumeSlider {
+    width:100%;
+    max-width:220px;
+    box-sizing:border-box;
+}
+#musicControls #nowPlaying {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    margin-top:10px;
+    overflow-wrap:anywhere;
+}
+#musicControls #songName {
+    overflow-wrap:anywhere;
+    word-break:normal;
+}
+#musicControls .music-actions {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:7px;
+    margin-top:10px;
+}
+#musicControls .music-actions button {
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:7px 6px;
+    border:1px solid var(--reality-border,#00f7ff);
+    border-radius:8px;
+    color:var(--reality-accent-2,#70eaff);
+    background:var(--reality-panel,#15121d);
+    font:inherit;
+    cursor:pointer;
+}
+#musicControls #skipSongBtn {
+    margin:0;
+    padding:7px 6px;
+    width:100%;
+    min-width:0;
+    border:1px solid var(--reality-border,#00f7ff);
+    border-radius:8px;
+    color:var(--reality-accent-2,#70eaff);
+    background:var(--reality-panel,#15121d);
+}
+#musicControls .music-actions button[aria-pressed="true"] {
+    color:var(--reality-accent,#ff8cfb);
+    box-shadow:0 0 9px color-mix(in srgb,var(--reality-accent,#ff8cfb) 38%,transparent);
+}
+#songPickerDialog {
+    width:min(500px, calc(100vw - 32px));
+    max-height:min(80vh, 680px);
+    padding:16px;
+    overflow:hidden;
+    border:1px solid var(--reality-border,#00f7ff);
+    border-radius:14px;
+    color:var(--reality-text,#fff);
+    background:var(--reality-panel,#080c13);
+    box-shadow:0 0 28px color-mix(in srgb,var(--reality-border,#00f7ff) 32%,transparent);
+}
+#songPickerDialog::backdrop { background:rgba(2,4,12,.78); backdrop-filter:blur(4px); }
+#songPickerDialog[open] { display:grid; gap:12px; }
+.song-picker-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.song-picker-heading h2 { margin:0; color:var(--reality-accent,#ff00ff); font-size:18px; }
+.song-picker-heading button,
+.song-picker-option { padding:9px 11px; border:1px solid var(--reality-border,#00f7ff); border-radius:8px; color:var(--reality-accent-2,#70eaff); background:var(--reality-panel,#15121d); font:inherit; cursor:pointer; }
+#songPickerOptions { display:grid; gap:7px; max-height:60vh; overflow:auto; }
+.song-picker-option { text-align:left; overflow-wrap:anywhere; }
+.volume-slider-container{
+    margin-top:20px;
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+#volumeSlider{
+
+    width:220px;
+    height:8px;
+
+    appearance:none;
+    -webkit-appearance:none;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        90deg,
+        #ff00ff,
+        #7a00ff,
+        #00bbff
+    );
+
+    box-shadow:
+        0 0 10px #ff00ff,
+        0 0 15px #00bbff;
+
+    outline:none;
+}
+#volumeSlider::-webkit-slider-thumb{
+
+    appearance:none;
+    -webkit-appearance:none;
+
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    border:2px solid #ff00ff;
+
+    box-shadow:
+        0 0 10px #ff00ff,
+        0 0 20px #8400ff;
+
+    cursor:pointer;
+}
+#volumePercent{
+
+    color:#00eaff;
+
+    font-weight:bold;
+
+    
+}
+#nowPlaying{
+
+    margin-top:12px;
+
+    width:min(330px, 100%);
+    max-width:330px;
+    box-sizing:border-box;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+
+    color:#ff8cfb;
+
+    
+
+    font-weight:bold;
+}
+
+#songName{
+
+    color:#00eaff;
+
+    
+}
+#skipSongBtn{
+ margin-top:12px;
+    background:linear-gradient(
+        135deg,
+        #2d004d,
+        #6f00ff
+    );
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:10px 16px;
+
+    font-weight:bold;
+
+    box-shadow:
+        0 0 10px #ff00ff,
+        0 0 20px #8400ff;
+
+    cursor:pointer;
+}
+ #skipSongBtn {
+        min-height: 42px;
+    }
+
+    .volume-slider-container {
+        width: 100%;
+    }
+
+    #volumeSlider {
+        width: min(100%, 320px);
+        height: 26px;
+        touch-action: pan-y;
+    }
+.portal-grid{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.portal-card{
+    min-width:97px;
+    padding:14px;
+    border-radius:14px;
+    background:#252536;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+    transition:.2s;
+}
+.h3{
+    margin:0 0 14px;
+    color:#fff;
+    text-shadow:0 0 10px #ff00ea;
+    font-size:20px;
+    position: relative;
+}
+
+.portal-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 14px #00eaff;
+}
+
+.portal-card img{
+    width:34px;
+    height:34px;
+    object-fit:contain;
+}
+
+.portal-icon{
+    font-size:28px;
+}
+
+.portal-card span:last-child{
+    font-weight:bold;
+}
+.info-panel > #name,
+.info-panel > .item-quote,
+.info-panel > #unlockOffer {
+    position: relative;
+    z-index: 1;
+}
+#itemQuote{
+
+    display:block;
+
+    margin-top:18px;
+
+    font-style:italic;
+
+    opacity:.75;
+
+    font-size:15px;
+
+    transition:
+        color .2s,
+        text-shadow .2s;
+}
+.reality-selector {
+    margin-top: 54px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reality-selector label {
+    color: #00ffb3;
+    font-weight: bolder;
+    text-shadow: 0 0 8px #00ffb3;
+}
+
+#realitySelect {
+    background: #1c1733;
+    color: rgb(204, 0, 255);
+    border: 1px solid #8400ff;
+    border-radius: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+html[data-reality="deepdark"] .info-panel::after {
+    opacity: .72;
+}
+
+@keyframes deepDarkSculkPulse {
+    0%, 100% {
+        filter: brightness(1.12) saturate(1.18) hue-rotate(0deg);
+    }
+    50% {
+        filter: brightness(.62) saturate(1.22) hue-rotate(28deg);
+    }
+}
+
+html[data-reality="deepdark"] .panel::before,
+html[data-reality="deepdark"] .info-panel::after {
+    animation: deepDarkSculkPulse 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-reality="deepdark"] .panel::before,
+    html[data-reality="deepdark"] .info-panel::after {
+        animation: none;
+    }
+}
+.amethyst-decor {
+    position: absolute;
+    inset: auto 0 0;
+    height: 84px;
+    z-index: 3 !important;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 600ms ease;
+}
+
+html[data-reality="amethyst"] .amethyst-decor {
+    opacity: 1;
+}
+
+.amethyst-decor img {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+}
+
+.amethyst-stage {
+    position: absolute;
+    display: block;
+    height: auto;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.amethyst-stage-small {
+    width: 34px;
+    aspect-ratio: 203 / 281;
+    background-image: url("amethyst-stage-small.png");
+}
+
+.amethyst-stage-medium {
+    width: 44px;
+    aspect-ratio: 139 / 173;
+    background-image: url("amethyst-stage-medium.png");
+}
+
+.amethyst-stage-large {
+    width: 56px;
+    aspect-ratio: 359 / 416;
+    background-image: url("amethyst-stage-large.png");
+}
+
+.amethyst-stage-cluster {
+    width: 68px;
+    aspect-ratio: 521 / 484;
+    background-image: url("amethyst-stage-cluster.png");
+}
+
+.amethyst-stage { bottom: 2px; }
+
+.amethyst-stage-one { left: 1%; }
+.amethyst-stage-two { left: 7%; }
+.amethyst-stage-three { left: 13%; }
+.amethyst-stage-four { left: 19%; }
+.amethyst-stage-five { left: 44%; }
+.amethyst-stage-six { left: 50%; }
+.amethyst-stage-seven { left: 56%; }
+.amethyst-stage-eight { left: 62%; }
+.amethyst-stage-nine { left: 68%; }
+.amethyst-stage-ten { left: 74%; }
+.amethyst-stage-eleven { left: 80%; }
+.amethyst-stage-twelve { left: 86%; }
+.amethyst-stage-thirteen { left: 92%; }
+
+.amethyst-stage-four,
+.amethyst-stage-nine {
+    transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .amethyst-decor {
+        transition: none;
+    }
+}
+.panel {
+   
+    width: 1600px;
+    height: 730px;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+      background: var(--reality-panel, #1a1a24);
+    border: 1px solid var(--reality-border, #00f7ff);
+    box-shadow: 0 0 10px var(--reality-border-glow, rgba(1, 247, 255, 0.5));
+    transition: background-color 600ms ease, border-color 600ms ease, box-shadow 600ms ease;
+    position: relative;
+    isolation: isolate;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+    transition: opacity 600ms ease;
+    background-image: url("deepdark-bottom-clumps.png"), url("deepdark-sculk-growth.png"), url("deepdark-sculk-growth-mirror.png");
+    background-size: 1640px 140px, 192px 192px, 192px 192px;
+    background-position: bottom center, top left, bottom right;
+    background-repeat: no-repeat, repeat, repeat;
+}
+
+.panel > * {
+    z-index: 1;
+}
+
+html[data-reality="deepdark"] .panel::before {
+    opacity: .72;
+}
+
+</style>
+<body>
+    <div class="panel">
+         <div class="amethyst-decor" aria-hidden="true">
+        <span class="amethyst-stage amethyst-stage-large amethyst-stage-one"></span>
+        <span class="amethyst-stage amethyst-stage-small amethyst-stage-two"></span>
+        <span class="amethyst-stage amethyst-stage-cluster amethyst-stage-three"></span>
+        <span class="amethyst-stage amethyst-stage-medium amethyst-stage-four"></span>
+        <span class="amethyst-stage amethyst-stage-small amethyst-stage-five"></span>
+        <span class="amethyst-stage amethyst-stage-medium amethyst-stage-six"></span>
+        <span class="amethyst-stage amethyst-stage-cluster amethyst-stage-seven"></span>
+        <span class="amethyst-stage amethyst-stage-small amethyst-stage-eight"></span>
+        <span class="amethyst-stage amethyst-stage-large amethyst-stage-nine"></span>
+        <span class="amethyst-stage amethyst-stage-medium amethyst-stage-ten"></span>
+        <span class="amethyst-stage amethyst-stage-small amethyst-stage-eleven"></span>
+        <span class="amethyst-stage amethyst-stage-cluster amethyst-stage-twelve"></span>
+        <span class="amethyst-stage amethyst-stage-large amethyst-stage-thirteen"></span>
+    </div>
+           <div class="info-panel">
+        <!-- ITEM DISPLAY -->
+       
+  <div class="item-quote">
+    <span id="itemQuote">
+        view the archived vers of inv ui
+    </span>
+</div>
+   <div class="portal-panel">
+    <h3>Archived Versions</h3>
+
+<div class="portal-grid">
+       <div class="reality-selector">
+    <label for="realitySelect">Reality:</label>
+
+    <select id="realitySelect">
+        <option value="default">Default</option>
+        <option value="void">Void</option>
+        <option value="midnight">Midnight</option>
+        <option value="starrynight">Starry Night</option>
+        <option value="aurora">Aurora</option>
+        <option value="nebula">Nebula</option>
+        <option value="galatic">Galatic</option>
+        <option value="purplevoid">Purple Void</option>
+        <option value="darkmode">Dark Mode</option>
+        <option value="lightmode">Light Mode</option>
+        <option value="amethyst">Amethyst</option>
+        <option value="blush">Blush</option>
+        <option value="deepdark">Deep Dark</option>
+        <option value="howlingwoods">Howling Woods</option>
+        <option value="carapace">Carapace</option>
+        <option value="allinone">All In One</option>
+        <option value="morepurplethanpurple">More Purple Than Purple</option>
+        <option value="pitchblack">Pitch Black</option>
+        <option value="lightsout">Lights Out</option>
+        <option value="cocacola">Coca Cola</option>
+        <option value="theheatdeathoftheuniverse">The Heat Death of the Universe</option>
+        <option value="itsallyourfault">It's All Your Fault</option>
+        <option value="seasonaltrials">Seasonal Trials</option>
+        <option value="ripandtearuntilitsdone">Rip and Tear Until It's Done</option>
+        <option value="the_event_horizon">The Event Horizon</option>
+        <option value="moonlightsguide">Moonlight's Guide</option>
+        <option value="starlightscuriousity">Starlight's Curiousity</option>
+    </select>
+</div>
+
+        <div class="portal-card"
+             onclick="window.open('inv v1.html','_blank')">
+           <img src="v1arc64.png">
+            <span>V1 Version (Archived)</span>
+        </div>
+
+         <div class="portal-card"
+             onclick="window.open('Inventory UI V2.html','_blank')">
+           <img src="v2arc.png">
+            <span>V2 (Archived)</span>
+        </div>
+    </div>
+      <audio id="bgm">
+        <source src="inv-music001.mp3" type="audio/mpeg">
+    </audio>
+     <div id="musicControls">
+          <div class="volume-slider-container">
+    <p>Volume:</p>
+<input type="range" id="volumeSlider"
+       min="0" max="100" value="50">
+        <span id="volumePercent">50%</span>
+    </div>
+
+    <div id="nowPlaying">
+
+     Now Playing:
+    <span id="songName">
+        Nothing
+    </span>
+
+</div>
+<div class="music-actions">
+    <button id="chooseSongBtn" type="button">choose song</button>
+    <button id="toggleMusicPlayback" type="button" aria-label="play music">play</button>
+    <button id="toggleSongLoop" type="button" aria-pressed="false">loop: off</button>
+    <button id="skipSongBtn" type="button">skip song</button>
+</div>
+          </div>
+          <dialog id="songPickerDialog" aria-labelledby="songPickerTitle">
+    <div class="song-picker-heading"><h2 id="songPickerTitle">choose a song</h2><button id="closeSongPicker" type="button">close</button></div>
+    <div id="songPickerOptions" aria-label="available songs"></div>
+</dialog>
+</div>
+ 
+ 
+
+  <script src="volume.js?v=20261205-music-controls2"></script>
+      <script src="reality.js"></script>
+ 
+  <script src="lyrics-panel.js?v=20261205-lyrics-panel2"></script>
+
+  <script src="music-library.js?v=20261205-music-library2"></script>
+

@@ -14,9 +14,10 @@
   <div id="wikiAuthorTools" class="wiki-author-tools" hidden><strong>local wiki editor</strong><button id="exportWiki" type="button">download wiki</button><button id="importWiki" type="button">import wiki file</button><input id="wikiImportFile" type="file" accept="application/json,.json" hidden><button id="publishWiki" type="button">publish to github</button><span id="wikiAuthorStatus" role="status" aria-live="polite">local edits stay private until published</span></div>
   <div class="layout">
     <aside class="sidebar">
-      <div class="brand"><img class="brand-mark" src="project-icon.svg" alt=""><div><strong>inventory wiki</strong><small>field guide</small></div></div>
+      <div class="brand"><img class="brand-mark" src="project-icon.svg" alt=""><div><strong>inventory wiki</strong><small>a guide to the world of stupidness. wait— thats amethyst's stupid stuff
+      </small></div></div>
       <label class="search-label" for="wikiSearch">search the wiki</label>
-      <input id="wikiSearch" type="search" placeholder="items, events, effects…" autocomplete="off">
+      <input id="wikiSearch" type="search" placeholder="search the wiki" autocomplete="off">
       <nav id="wikiNav" aria-label="wiki sections">
         <button class="nav-button active" data-section="home">overview</button>
         <button class="nav-button" data-section="items">item catalog</button>
@@ -33,7 +34,7 @@
     <main id="wikiContent" class="content" aria-live="polite">
       <section class="wiki-section active" data-page="home">
         <div class="page-heading"><p class="eyebrow">wiki article</p><h1>Inventory UI V3</h1></div>
-        <p class="article-lead">Inventory UI V3 is a browser based collection, progression guide, and arena for weapons, artifacts, badges, and events</p>
+        <p class="article-lead">Inventory UI V3 is a browser based game, based off minecraft dungeons i and ii.</p>
         <div class="wiki-home-layout">
           <aside class="wiki-home-infobox"><h2>Inventory UI V3</h2><div class="wiki-home-mark"><img src="project-icon.svg" alt=""></div><table><tr><th>Catalog items</th><td id="itemCount">—</td></tr><tr><th>Events</th><td id="eventCount">—</td></tr><tr><th>Badges</th><td id="badgeCount">—</td></tr></table></aside>
           <div class="wiki-toc"><strong>Contents</strong><ol><li><button data-go="items">Item catalog</button></li><li><button data-go="rarities">Rarities and effects</button></li><li><button data-go="events">Events</button></li><li><button data-go="badges">Badges</button></li><li><button data-go="arena">Rift arena</button></li><li><button data-go="quests">Quests</button></li><li><button data-go="currencies">Currencies</button></li></ol></div>

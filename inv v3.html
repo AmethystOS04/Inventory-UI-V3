@@ -690,6 +690,7 @@ html[data-reality="deepdark"] .info-panel::after {
 #openWorldNotice { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .open-world-head h2 { margin:0; color:#76eeff; }
 .open-world-box button,.open-world-box select { border:1px solid #448da5; border-radius:7px; padding:7px 10px; background:#10232d; color:#eafaff; font:inherit; }
+.open-world-box input[type="file"] { max-width:230px; color:#eafaff; font:inherit; }
 .open-world-loadout { justify-content:flex-start; margin:10px 0; }
 .open-world-loadout label { display:flex; align-items:center; gap:6px; font-size:13px; }
 #openWorldCanvas { display:block; width:100%; max-width:1152px; height:auto; max-height:calc(100vh - 300px); max-height:calc(100svh - 300px); margin:0 auto; aspect-ratio:16/9; border:1px solid #285566; border-radius:10px; background:#101b22; image-rendering:auto; touch-action:none; }
@@ -2373,15 +2374,15 @@ transition: filter .2s ease;
         </div>
 
         <div class="portal-card"
-             onclick="window.open('inv v1.html','_blank')">
-           <img src="v1arc64.png">
-            <span>V1 Version (Archived)</span>
+             onclick="window.open('thearchives.html','_blank')">
+           <img src="forgotten-beacon.gif">
+            <span>The Archives</span>
         </div>
 
          <div class="portal-card"
-             onclick="window.open('Inventory UI V2.html','_blank')">
-           <img src="v2arc.png">
-            <span>V2 (Archived)</span>
+             onclick="window.open('yeet.html','_blank')">
+           <img src="fof.png">
+            <span>Yeet (png playground)</span>
         </div>
         <div class="portal-card ass-hover"
 onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.open('https://modrinth.com/mod/amethyststupidstuff','_blank')">
@@ -2557,7 +2558,7 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
 <div id="openWorldDialog" hidden role="dialog" aria-modal="true" aria-labelledby="openWorldTitle">
     <section class="open-world-box">
         <div class="open-world-head"><div><h2 id="openWorldTitle">the riftlands</h2><p>one connected world · explore with your unlocked gear</p></div><button id="closeOpenWorld" type="button">leave world</button></div>
-        <div class="open-world-loadout"><label>weapon <select id="openWorldWeapon"></select></label><label>artifact <select id="openWorldArtifact"></select></label></div>
+        <div class="open-world-loadout"><label>weapon <select id="openWorldWeapon"></select></label><label>artifact <select id="openWorldArtifact"></select></label><label for="openWorldCharacterImage">character image <input id="openWorldCharacterImage" type="file" accept="image/*" aria-label="choose a character image"></label></div>
         <div class="open-world-status"><span id="openWorldArea">amethyst grove</span><span id="openWorldHealth">health 100 / 100</span><span id="openWorldDefeated">creatures cleared 0</span><span id="openWorldSouls">souls 100</span><span id="openWorldNotice" aria-live="polite">walk through the glowing gates to reach the next region</span></div>
         <canvas id="openWorldCanvas" width="1152" height="648" tabindex="0" aria-label="connected top down exploration world"></canvas>
         <p class="open-world-help">move with wasd or arrow keys · aim and attack with left click · use your artifact with right click or e · walk through a gate to travel between regions</p>
