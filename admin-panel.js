@@ -30,6 +30,7 @@
             <section><label class="iap-toggle"><input id="iapStormlanderThrowMode" type="checkbox"><span>stormlander v2 throw mode</span></label><small>right click throws stormlander v2 for a large lightning strike</small><div class="iap-balance"><label for="iapStormlanderBounces">bounces</label><input id="iapStormlanderBounces" type="number" min="0" max="100" step="1"><button type="button" data-set-stormlander-bounces>set</button></div></section>
             <section><label class="iap-toggle"><input id="iapDisableBadgePeekPenalties" type="checkbox"><span>disable badge peek penalties · peeks are free</span></label></section>
             <section><label class="iap-toggle"><input id="iapRevealSecretBadgeDetails" type="checkbox"><span>show secret badge descriptions and unlock methods</span></label></section>
+            <section><h3>open world</h3><div class="iap-balance"><label for="iapOpenWorldDensity">mobs</label><input id="iapOpenWorldDensity" type="number" min="3" max="18" step="1"><button type="button" data-set-open-world="density">set</button></div><div class="iap-balance"><label for="iapOpenWorldDamage">damage</label><input id="iapOpenWorldDamage" type="number" min="0.1" max="5" step="0.1"><button type="button" data-set-open-world="damage">set</button></div><button class="iap-wide" type="button" data-open-world-regenerate>generate new map</button></section>
             <section><button class="iap-wide" type="button" data-balance-names></button></section>
             <section><button class="iap-wide" type="button" data-refresh-tab>refresh current tab</button></section>
             <p class="iap-status" role="status" aria-live="polite"></p>
@@ -349,6 +350,27 @@
     const stormlanderBounceInput = root.querySelector('#iapStormlanderBounces');
     const badgePeekPenaltyToggle = root.querySelector('#iapDisableBadgePeekPenalties');
     const revealSecretBadgeDetailsToggle = root.querySelector('#iapRevealSecretBadgeDetails');
+    const openWorldDensityInput = root.querySelector('#iapOpenWorldDensity');
+    const openWorldDamageInput = root.querySelector('#iapOpenWorldDamage');
+    openWorldDensityInput.value = Math.max(3, Math.min(18, Math.floor(Number(localStorage.getItem('openWorldEnemyDensityV1')) || 9)));
+    openWorldDamageInput.value = Math.max(.1, Math.min(5, Number(localStorage.getItem('openWorldEnemyDamageScaleV1')) || 1));
+    root.querySelectorAll('[data-set-open-world]').forEach(button => button.addEventListener('click', () => {
+        if (button.dataset.setOpenWorld === 'density') {
+            const value = Math.max(3, Math.min(18, Math.floor(Number(openWorldDensityInput.value) || 9)));
+            openWorldDensityInput.value = value;
+            localStorage.setItem('openWorldEnemyDensityV1', String(value));
+            say(`open-world creature count set to ${value}`);
+        } else {
+            const value = Math.max(.1, Math.min(5, Number(openWorldDamageInput.value) || 1));
+            openWorldDamageInput.value = value;
+            localStorage.setItem('openWorldEnemyDamageScaleV1', String(value));
+            say(`open-world creature damage set to ${value}x`);
+        }
+    }));
+    root.querySelector('[data-open-world-regenerate]').addEventListener('click', () => {
+        window.dispatchEvent(new Event('inventory-open-world-regenerate'));
+        say('a new open-world map was generated');
+    });
     const arenaCountSettings = {
         projectiles: { input: root.querySelector('#iapProjectileCount'), key: arenaProjectileCountKey, fallback: 1, label: 'projectile count' },
         lightning: { input: root.querySelector('#iapLightningStrikeCount'), key: arenaLightningStrikeCountKey, fallback: 6, label: 'lightning strikes' }

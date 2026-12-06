@@ -487,6 +487,87 @@ html[data-reality="deepdark"] .info-panel::after {
     align-items:baseline;
 }
 
+#musicControls {
+    position:relative;
+    z-index:3;
+    width:min(330px, 100%);
+    max-width:330px;
+    box-sizing:border-box;
+}
+#musicControls .volume-slider-container {
+    width:100%;
+    min-width:0;
+    margin-top:0;
+    gap:8px;
+}
+#musicControls #volumeSlider {
+    width:100%;
+    max-width:220px;
+    box-sizing:border-box;
+}
+#musicControls #nowPlaying {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    margin-top:10px;
+    overflow-wrap:anywhere;
+}
+#musicControls #songName {
+    overflow-wrap:anywhere;
+    word-break:normal;
+}
+#musicControls .music-actions {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:7px;
+    margin-top:10px;
+}
+#musicControls .music-actions button {
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:7px 6px;
+    border:1px solid var(--reality-border,#00f7ff);
+    border-radius:8px;
+    color:var(--reality-accent-2,#70eaff);
+    background:var(--reality-panel,#15121d);
+    font:inherit;
+    cursor:pointer;
+}
+#musicControls #skipSongBtn {
+    margin:0;
+    padding:7px 6px;
+    width:100%;
+    min-width:0;
+    border:1px solid var(--reality-border,#00f7ff);
+    border-radius:8px;
+    color:var(--reality-accent-2,#70eaff);
+    background:var(--reality-panel,#15121d);
+}
+#musicControls .music-actions button[aria-pressed="true"] {
+    color:var(--reality-accent,#ff8cfb);
+    box-shadow:0 0 9px color-mix(in srgb,var(--reality-accent,#ff8cfb) 38%,transparent);
+}
+#songPickerDialog {
+    width:min(500px, calc(100vw - 32px));
+    max-height:min(80vh, 680px);
+    padding:16px;
+    overflow:hidden;
+    border:1px solid var(--reality-border,#00f7ff);
+    border-radius:14px;
+    color:var(--reality-text,#fff);
+    background:var(--reality-panel,#080c13);
+    box-shadow:0 0 28px color-mix(in srgb,var(--reality-border,#00f7ff) 32%,transparent);
+}
+#songPickerDialog::backdrop { background:rgba(2,4,12,.78); backdrop-filter:blur(4px); }
+#songPickerDialog[open] { display:grid; gap:12px; }
+.song-picker-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.song-picker-heading h2 { margin:0; color:var(--reality-accent,#ff00ff); font-size:18px; }
+.song-picker-heading button,
+.song-picker-option { padding:9px 11px; border:1px solid var(--reality-border,#00f7ff); border-radius:8px; color:var(--reality-accent-2,#70eaff); background:var(--reality-panel,#15121d); font:inherit; cursor:pointer; }
+#songPickerOptions { display:grid; gap:7px; max-height:60vh; overflow:auto; }
+.song-picker-option { text-align:left; overflow-wrap:anywhere; }
+
 #dailyRefreshTimer {
     color:var(--reality-muted, #aaa);
     font-size:11px;
@@ -601,6 +682,19 @@ html[data-reality="deepdark"] .info-panel::after {
 }
 .weekly-challenge button:disabled { opacity:.65; cursor:default; }
 .weekly-actions { display:flex; flex-direction:column; gap:8px; }
+#openWorldDialog[hidden] { display:none; }
+#openWorldDialog { position:fixed; inset:0; z-index:10004; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; background:rgba(2,3,12,.94); }
+.open-world-box { box-sizing:border-box; width:min(1460px,98vw); max-height:calc(100vh - 32px); max-height:calc(100svh - 32px); overflow:auto; padding:16px; border:1px solid #5adfff; border-radius:16px; background:#09121a; color:#eafaff; box-shadow:0 0 28px #36d9ff45; transform:none; animation:none; }
+.open-world-head,.open-world-loadout { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.open-world-status { display:grid; grid-template-columns:180px 150px 180px minmax(0,1fr); align-items:center; gap:12px; min-height:30px; color:#b7d7e2; font-size:13px; }
+#openWorldNotice { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.open-world-head h2 { margin:0; color:#76eeff; }
+.open-world-box button,.open-world-box select { border:1px solid #448da5; border-radius:7px; padding:7px 10px; background:#10232d; color:#eafaff; font:inherit; }
+.open-world-loadout { justify-content:flex-start; margin:10px 0; }
+.open-world-loadout label { display:flex; align-items:center; gap:6px; font-size:13px; }
+#openWorldCanvas { display:block; width:100%; max-width:1152px; height:auto; max-height:calc(100vh - 300px); max-height:calc(100svh - 300px); margin:0 auto; aspect-ratio:16/9; border:1px solid #285566; border-radius:10px; background:#101b22; image-rendering:auto; touch-action:none; }
+@media (max-width:760px) { .open-world-status { grid-template-columns:1fr 1fr; } #openWorldNotice { grid-column:1 / -1; } }
+.open-world-help { margin:8px 0 0; color:#a9bac2; font-size:12px; }
 #arenaShopDialog[hidden] { display:none; }
 #arenaShopDialog { position:fixed; inset:0; z-index:10002; display:grid; place-items:center; padding:18px; background:rgba(3,3,12,.82); backdrop-filter:blur(7px); }
 #roundUpgradeDialog[hidden] { display:none; }
@@ -670,6 +764,16 @@ html[data-reality="deepdark"] .info-panel::after {
 .weekly-game-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
 
 @media (max-width: 1100px) {
+    #musicControls {
+        width:100%;
+        max-width:100%;
+    }
+
+    #nowPlaying {
+        width:100%;
+        max-width:100%;
+    }
+
     #dailyMissions {
         position:relative;
         inset:auto;
@@ -1309,6 +1413,12 @@ html[data-reality="deepdark"] .info-panel::after {
 
     margin-top:12px;
 
+    width:min(330px, 100%);
+    max-width:330px;
+    box-sizing:border-box;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+
     color:#ff8cfb;
 
     
@@ -1689,6 +1799,7 @@ border-radius:12px;
 
     color:#2f00ff;
     text-shadow:0 0 8px #2f00ff;
+    overflow-wrap:anywhere;
 
     
 }
@@ -2346,6 +2457,7 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
         <option value="starlightscuriousity">Starlight's Curiousity</option>
     </select>
 </div>
+          <div id="musicControls">
           <div class="volume-slider-container">
     <p>Volume:</p>
 <input type="range" id="volumeSlider"
@@ -2362,9 +2474,18 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
 
 </div>
 
-<button id="skipSongBtn">
-    ⏭ Skip Song
-</button>
+<div class="music-actions">
+    <button id="chooseSongBtn" type="button">choose song</button>
+    <button id="toggleMusicPlayback" type="button" aria-label="play music">play</button>
+    <button id="toggleSongLoop" type="button" aria-pressed="false">loop: off</button>
+    <button id="skipSongBtn" type="button">skip song</button>
+</div>
+          </div>
+
+<dialog id="songPickerDialog" aria-labelledby="songPickerTitle">
+    <div class="song-picker-heading"><h2 id="songPickerTitle">choose a song</h2><button id="closeSongPicker" type="button">close</button></div>
+    <div id="songPickerOptions" aria-label="available songs"></div>
+</dialog>
 
 <section id="dailyMissions" aria-label="daily missions">
     <h3><span id="dailyMissionsHeading">daily missions</span> <span id="dailyRefreshTimer"></span></h3>
@@ -2409,6 +2530,7 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
             <p id="weeklyChallengeStatus" aria-live="polite">one reward each week</p>
         </div>
         <div class="weekly-actions">
+            <button id="openWorldButton" type="button">explore the connected world</button>
             <button id="playWeeklyChallenge" type="button">play challenge</button>
             <button id="openArenaShop" type="button">arena upgrades</button>
             <button id="refreshWeeklyChallenge" type="button">refresh weekly · 5000 mp</button>
@@ -2432,6 +2554,16 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
     </div>
 </div>
 
+<div id="openWorldDialog" hidden role="dialog" aria-modal="true" aria-labelledby="openWorldTitle">
+    <section class="open-world-box">
+        <div class="open-world-head"><div><h2 id="openWorldTitle">the riftlands</h2><p>one connected world · explore with your unlocked gear</p></div><button id="closeOpenWorld" type="button">leave world</button></div>
+        <div class="open-world-loadout"><label>weapon <select id="openWorldWeapon"></select></label><label>artifact <select id="openWorldArtifact"></select></label></div>
+        <div class="open-world-status"><span id="openWorldArea">amethyst grove</span><span id="openWorldHealth">health 100 / 100</span><span id="openWorldDefeated">creatures cleared 0</span><span id="openWorldSouls">souls 100</span><span id="openWorldNotice" aria-live="polite">walk through the glowing gates to reach the next region</span></div>
+        <canvas id="openWorldCanvas" width="1152" height="648" tabindex="0" aria-label="connected top down exploration world"></canvas>
+        <p class="open-world-help">move with wasd or arrow keys · aim and attack with left click · use your artifact with right click or e · walk through a gate to travel between regions</p>
+    </section>
+</div>
+
 <div id="arenaShopDialog" hidden role="dialog" aria-modal="true" aria-labelledby="arenaShopTitle">
     <section class="arena-shop-box">
         <div class="arena-shop-head"><h2 id="arenaShopTitle">rift arena upgrades</h2><button id="closeArenaShop" type="button">close</button></div>
@@ -2452,7 +2584,7 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
 </div>
 
   <script src="weapon-cost.js"></script>
-  <script src="item-effects.js?v=20261126-resilience1"></script>
+  <script src="item-effects.js?v=20261205-open-world-effects1"></script>
   <script src="scriptv3.js?v=20261126-resilience1"></script>
   <script src="event-catalog.js?v=20261126-no-crown1"></script>
   <script src="event-countdown.js?v=20261031-event-countdown1"></script>
@@ -2461,12 +2593,16 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
   <script src="unlocks.js?v=20261126-resilience1"></script>
   <script src="item-imbuing.js?v=20261126-infinite-orb-damage1"></script>
   <script src="infopanelweaponicons.js?v=20261126-no-crown1"></script>
-      <script src="volume.js?v=20261012-volume-save2"></script>
+  <script src="volume.js?v=20261205-music-controls2"></script>
       <script src="reality.js"></script>
   <script src="missions.js?v=20261129-weekly-date1"></script>
       <script src="item-sheet.js?v=20261126-hardcoded-csv1"></script>
-  <script src="badge-system.js?v=20261126-cleanup1"></script>
-  <script src="save-format.js?v=20261012-player-save1"></script>
-  <script src="save-tools.js?v=20261108-reset-save1"></script>
-<script src="admin-panel.js?v=20261112-stormlander-bounces1"></script>
-<script src="settings-panel.js?v=20261107-wiki-button2"></script>
+  <script src="badge-system.js?v=20261205-open-world-badge-progress1"></script>
+  <script src="save-format.js?v=20261205-profiles-loadouts1"></script>
+  <script src="save-tools.js?v=20261205-save-profiles2"></script>
+<script src="admin-panel.js?v=20261205-open-world-options1"></script>
+  <script src="settings-panel.js?v=20261205-more-settings1"></script>
+  <script src="lyrics-panel.js?v=20261205-lyrics-panel2"></script>
+  <script src="open-world.js?v=20261205-connected-world-expansion3"></script>
+  <script src="loadout-manager.js?v=20261205-shared-loadouts1"></script>
+  <script src="music-library.js?v=20261205-music-library2"></script>

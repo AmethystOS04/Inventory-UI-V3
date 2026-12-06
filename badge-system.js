@@ -156,7 +156,12 @@
             "event-quest": `complete ${amount} event quests`,
             "weekly-win": `win ${amount} weekly challenges`,
             "arena-kill": `defeat ${amount} arena enemies`,
-            "reality-visit": `change realities ${amount} times`
+            "reality-visit": `change realities ${amount} times`,
+            "open-world-enemies-defeated": `defeat ${amount} open-world enemies`,
+            "open-world-entries": `enter the open world ${amount} times`,
+            "open-world-playtime": `play in the open world for ${amount} seconds`,
+            "open-world-items-switched": `switch items ${amount} times in the open world`,
+            "open-world-artifacts-used": `use artifacts ${amount} times in the open world`
         };
         if (condition.type === "editor-action") return `do ${condition.actionKey || "an editor action"} ${amount} times`;
         return labels[condition.type] || `meet requirement: ${condition.type || "unknown"}`;
@@ -312,7 +317,7 @@
             const balance = window.getInventoryBalance ? Number(window.getInventoryBalance(condition.type)) : Number(localStorage.getItem(condition.type)) || 0;
             return { value: balance, target, label: `${window.formatInventoryNumber ? window.formatInventoryNumber(balance) : balance} / ${window.formatInventoryNumber ? window.formatInventoryNumber(target) : target} ${condition.type}` };
         }
-        if (["action", "editor-action", "item-unlock", "event-item-unlock", "event-quest", "weekly-win", "arena-kill", "reality-visit"].includes(condition.type)) {
+        if (["action", "editor-action", "item-unlock", "event-item-unlock", "event-quest", "weekly-win", "arena-kill", "reality-visit", "open-world-enemies-defeated", "open-world-entries", "open-world-playtime", "open-world-items-switched", "open-world-artifacts-used"].includes(condition.type)) {
             const key = condition.type === "action" || condition.type === "editor-action" ? String(condition.actionKey || "").trim().toLowerCase() : condition.type;
             const value = Number(readActionProgress()[key]) || 0;
             const label = condition.type === "action"

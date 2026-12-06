@@ -56,7 +56,8 @@
       "strength": 10,
       "duration": 3,
       "color": "#bc62ff",
-      "texture": ""
+      "texture": "",
+      "icon": "arena-amethyst-potion-mvd3w6r1-1796512252936.png"
     },
     {
       "id": "moonlight-float-mx2n6gwg",
@@ -73,7 +74,8 @@
       "effect": "speed",
       "strength": 10,
       "duration": 8,
-      "color": "#fff700"
+      "color": "#fff700",
+      "icon": "starlight-jug-mx2o7tvw-1796511963571.png"
     }
   ],
   "waves": [

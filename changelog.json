@@ -3,6 +3,85 @@
   "project": "Inventory UI",
   "versions": [
     {
+      "version": "3.6.0",
+      "date": "2026-12-05",
+      "title": "v3.6.0",
+      "status": "published",
+      "summary": "the next step into v3\nthe future of v3 will be built looking down on this",
+      "sections": [
+        {
+          "id": "items",
+          "type": "changed",
+          "title": "items",
+          "description": "added saved loadouts to rift arena and open world",
+          "status": "ready"
+        },
+        {
+          "id": "open-world",
+          "type": "added",
+          "title": "open world",
+          "description": "explore a new world with new mobs and areas",
+          "status": "ready"
+        },
+        {
+          "id": "volume-music",
+          "type": "changed",
+          "title": "volume/music",
+          "description": "added:\nplaylists\nlyrics\npause/play\nuploading songs with optional lyrics\nvia text or file",
+          "status": "ready"
+        },
+        {
+          "id": "rift-arena",
+          "type": "changed",
+          "title": "rift arena",
+          "description": "amethyst potion has new texture",
+          "status": "ready"
+        },
+        {
+          "id": "saving",
+          "type": "changed",
+          "title": "saving",
+          "description": "added profiles\nyou can switch between current saved\nblank\nor whatever you made",
+          "status": "ready"
+        },
+        {
+          "id": "settings",
+          "type": "changed",
+          "title": "settings",
+          "description": "added more settings",
+          "status": "ready"
+        },
+        {
+          "id": "wiki",
+          "type": "changed",
+          "title": "wiki",
+          "description": "updated wiki",
+          "status": "ready"
+        },
+        {
+          "id": "notes",
+          "type": "notes",
+          "title": "notes",
+          "description": "this is the next big step for the future of v3\nall new updates from now on will be more focused",
+          "status": "ready"
+        },
+        {
+          "id": "badges",
+          "type": "added",
+          "title": "badges",
+          "description": "added more badges for the open world",
+          "status": "ready"
+        },
+        {
+          "id": "the-future-of-v3",
+          "type": "notes",
+          "title": "the future of v3",
+          "description": "into the future v3 should see more improved systems\ndlcs\nand more stupid stuff",
+          "status": "ready"
+        }
+      ]
+    },
+    {
       "version": "3.5.9",
       "date": "2026-12-05",
       "title": "v3.5.9",
