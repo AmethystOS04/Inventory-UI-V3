@@ -42,6 +42,10 @@ const songs = [
     {
         file: "everlastingfun.mp3",
         name: "Everlasting Fun (KinitoPET Song) - LongestSoloEver"
+    },
+    {
+        file: "coffee.mp3",
+        name: "Coffee - Good Kid"
     }
 
 

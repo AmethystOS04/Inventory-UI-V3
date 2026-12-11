@@ -3,6 +3,22 @@
   "project": "Inventory UI",
   "versions": [
     {
+      "version": "3.6.2",
+      "date": "2026-12-10",
+      "title": "tiny update",
+      "status": "published",
+      "summary": "added new song",
+      "sections": [
+        {
+          "id": "songs",
+          "type": "added",
+          "title": "songs",
+          "description": "added coffee to the song list",
+          "status": "ready"
+        }
+      ]
+    },
+    {
       "version": "3.6.1",
       "date": "2026-12-06",
       "title": "v3.6.1",
