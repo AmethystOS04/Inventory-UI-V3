@@ -1,0 +1,118 @@
+{
+  "id": "custom-1797792849275-1vtxb",
+  "name": "Humbler Thrower",
+  "realm": "2",
+  "health": 6016,
+  "speed": 2,
+  "damage": 26,
+  "size": 22,
+  "elements": [
+    {
+      "id": "part-1797792882494",
+      "name": "rect part",
+      "type": "rect",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 59,
+      "height": 38,
+      "rotation": 0,
+      "color": "#ff9500",
+      "animation": {
+        "state": "idle",
+        "motion": "keyframe",
+        "orbitRadius": 42,
+        "orbitSpeed": 1.5,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": true
+      }
+    },
+    {
+      "id": "part-1797792896218",
+      "name": "rect part",
+      "type": "star",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 38,
+      "rotation": 0,
+      "color": "#ff0000",
+      "animation": {
+        "state": "idle",
+        "motion": "orbit",
+        "orbitRadius": 69,
+        "orbitSpeed": 3.6,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": true
+      }
+    },
+    {
+      "id": "part-1797792919432",
+      "name": "rect part",
+      "type": "ring",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 117,
+      "height": 38,
+      "rotation": 37,
+      "color": "#46d8df",
+      "animation": {
+        "state": "idle",
+        "motion": "keyframe",
+        "orbitRadius": 42,
+        "orbitSpeed": 1.5,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": false
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "id": "attack-1797792980264",
+      "name": "returning orbit throw",
+      "type": "orbit-throw",
+      "cooldown": 3,
+      "damage": 47,
+      "range": 420,
+      "impactRadius": 112,
+      "speed": 3450,
+      "repeats": 1,
+      "elementIds": [
+        "part-1797792896218"
+      ]
+    }
+  ],
+  "combatScene": {
+    "player": {
+      "x": 0.76,
+      "y": 0.64
+    },
+    "mob": {
+      "x": 0.27,
+      "y": 0.5
+    }
+  }
+}

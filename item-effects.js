@@ -24,6 +24,14 @@
         ]
     };
     const itemTypes = new Map(Object.entries(itemTypeGroups).flatMap(([type, names]) => names.map(name => [normalizeName(name), type])));
+    const catalogItemTypes = new Map();
+    const validTypes = new Set(["unknown", "melee", "bow", "projectile", "artifact"]);
+    let publishedCustomEffects = [];
+    fetch("custom-effects.json?updated=" + Date.now(), { cache: "no-store" }).then(response => response.ok ? response.json() : []).then(value => {
+        publishedCustomEffects = Array.isArray(value) ? value : [];
+        if (lastRenderedItem) render(lastRenderedItem.name, lastRenderedItem.rarity);
+    }).catch(() => {});
+    let lastRenderedItem = null;
     const typeDefinitions = {
         melee: { icon: "InventoryIcons/filter_melee_default.png", title: "melee weapon", description: "close-range weapon perks" },
         bow: { icon: "InventoryIcons/filter_ranged_default.png", title: "bow", description: "ranged weapon perks" },
@@ -73,11 +81,37 @@
         ]
     };
     function classify(name) {
-        const type = itemTypes.get(normalizeName(name)) || "unknown";
+        const normalized = normalizeName(name);
+        const type = catalogItemTypes.has(normalized) ? catalogItemTypes.get(normalized) : itemTypes.get(normalized) || "unknown";
         return { type, ...typeDefinitions[type] };
     }
+    function setItemType(name, type) {
+        const normalized = normalizeName(name);
+        if (normalized && validTypes.has(type)) catalogItemTypes.set(normalized, type);
+    }
+    function setPublishedCustomEffects(value) {
+        publishedCustomEffects = Array.isArray(value) ? value : [];
+        if (lastRenderedItem) render(lastRenderedItem.name, lastRenderedItem.rarity);
+    }
+    function customEffectCatalog() {
+        const merged = new Map();
+        for (const effect of publishedCustomEffects) if (effect?.id) merged.set(effect.id, effect);
+        try {
+            const local = JSON.parse(localStorage.getItem("inventoryCustomEffectsV1") || "[]");
+            if (Array.isArray(local)) for (const effect of local) if (effect?.id) merged.set(effect.id, effect);
+        } catch {}
+        return [...merged.values()];
+    }
+    function getCustomEffects(name, rarity) {
+        const type = classify(name).type;
+        const normalizedRarities = String(rarity || "").split(/\s*\|\s*|\s*,\s*|\r?\n/).map(value => value.normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s*\+\s*/g, "+").replace(/\s+/g, " ").trim());
+        return customEffectCatalog().filter(effect => (effect.itemType === "any" || effect.itemType === type) && (effect.rarity === "any" || normalizedRarities.includes(String(effect.rarity || "").toLowerCase().trim())));
+    }
+    function getCustomDamageMultiplier(name, rarity) {
+        return getCustomEffects(name, rarity).reduce((value, effect) => value * (1 + Math.max(0, Math.min(1000, Number(effect.damageBonus) || 0)) / 100), 1);
+    }
     function rarityTier(rarity) {
-        const value = rarityDefinitions[String(rarity || "").normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s*\+\s*/g, "+").replace(/\s+/g, " ").trim()]?.multiplier ?? 1;
+        const value = String(rarity || "").split(/\s*\|\s*|\s*,\s*|\r?\n/).reduce((best, entry) => Math.max(best, rarityDefinitions[entry.normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s*\+\s*/g, "+").replace(/\s+/g, " ").trim()]?.multiplier ?? 1), 1);
         return value >= 2.5 ? 3 : value >= 1.35 ? 2 : 1;
     }
     function getPerk(name, rarity) {
@@ -92,32 +126,53 @@
         return { ...base, type, tier, value: base.values[tier - 1] };
     }
     function getRarityEffect(rarity) {
-        const normalized = String(rarity || "").normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s*\+\s*/g, "+").replace(/\s+/g, " ").trim();
-        return rarityDefinitions[normalized] || null;
+        const definitions = String(rarity || "").split(/\s*\|\s*|\s*,\s*|\r?\n/).map(value => {
+            const normalized = value.normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s*\+\s*/g, "+").replace(/\s+/g, " ").trim();
+            return rarityDefinitions[normalized] || null;
+        }).filter(Boolean);
+        if (!definitions.length) return null;
+        return {
+            ...definitions.find(definition => definition.behavior) || definitions[0],
+            multiplier: definitions.reduce((value, definition) => value * Number(definition.multiplier ?? 1), 1),
+            effect: definitions.map(definition => definition.effect).filter(Boolean).join("; ") || ""
+        };
     }
     function resolve(name, rarity) {
         const classification = classify(name);
         const entries = [{ icon: classification.icon, title: classification.title, description: classification.description }];
-        const perk = getPerk(name, rarity);
+        const appliedRarities = String(rarity || "").split(/\s*\|\s*|\s*,\s*|\r?\n/).map(value => value.trim()).filter(Boolean);
+        const perk = getPerk(name, appliedRarities[0] || rarity);
         if (perk) entries.push({ icon: perk.icon, title: `${perk.title} ${perk.value}%`, description: perk.text, perk: true });
-        const normalizedRarity = String(rarity || "").normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+        const raritiesWithoutArenaEffect = [];
+        for (const appliedRarity of appliedRarities) {
+        const normalizedRarity = appliedRarity.normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
         const rarityEffect = getRarityEffect(normalizedRarity);
         if (classification.type !== "artifact" && rarityEffect) {
             const multiplier = Number(rarityEffect.multiplier ?? 1);
-            const damageText = multiplier === 1 ? "uses the item's listed damage" : `arena weapon damage is multiplied by ${multiplier}`;
-            entries.push({ icon: "damagev2.png", title: `${String(rarity || "item")} arena effect`, description: rarityEffect.effect ? `${damageText}; ${rarityEffect.effect}` : damageText });
+            if (multiplier !== 1 || rarityEffect.effect) {
+                const damageText = multiplier === 1 ? "uses the item's listed damage" : `arena weapon damage is multiplied by ${multiplier}`;
+                entries.push({ icon: "damagev2.png", title: `${appliedRarity} arena effect`, description: rarityEffect.effect ? `${damageText}; ${rarityEffect.effect}` : damageText });
+            } else raritiesWithoutArenaEffect.push(appliedRarity);
+        } else raritiesWithoutArenaEffect.push(appliedRarity);
         }
+        if (raritiesWithoutArenaEffect.length) entries.push({ icon: "rarityv2.png", title: raritiesWithoutArenaEffect.join(" · "), description: "no additional arena effect", summary: true });
         if (classification.type === "unknown") entries.push({ icon: "InventoryIcons/filter_unknown.png", title: "rarity perk", description: "not assigned until this item's type is classified" });
+        for (const effect of getCustomEffects(name, rarity)) {
+            const bonus = Math.max(0, Math.min(1000, Number(effect.damageBonus) || 0));
+            const behavior = effect.behavior && effect.behavior !== "none" ? ` · ${effect.behavior}` : "";
+            entries.push({ icon: effect.icon || "InventoryIcons/power_unknown.png", title: `${effect.name || "custom effect"}${behavior}${bonus ? ` · +${bonus}% damage` : ""}`, description: effect.description || "custom item effect" });
+        }
         return entries;
     }
     function render(name, rarity) {
+        lastRenderedItem = { name, rarity };
         const panel = document.getElementById("itemEffectsPanel");
         const list = document.getElementById("itemEffectsList");
         if (!panel || !list) return;
         const entries = resolve(name, rarity);
         list.replaceChildren(...entries.map(entry => {
             const row = document.createElement("div");
-            row.className = "item-effect-row";
+            row.className = entry.summary ? "item-effect-row item-effect-summary" : "item-effect-row";
             const icon = document.createElement("img");
             icon.className = "item-effect-icon";
             icon.src = entry.icon;
@@ -135,5 +190,8 @@
         }));
         panel.hidden = false;
     }
-    window.InventoryItemEffects = Object.freeze({ classify, resolve, render, getPerk, getRarityEffect, rarityTier, knownItemCount: itemTypes.size });
+    window.addEventListener("storage", event => {
+        if (event.key === "inventoryCustomEffectsV1" && lastRenderedItem) render(lastRenderedItem.name, lastRenderedItem.rarity);
+    });
+    window.InventoryItemEffects = Object.freeze({ classify, setItemType, setPublishedCustomEffects, resolve, render, getPerk, getRarityEffect, getCustomEffects, getCustomDamageMultiplier, rarityTier, knownItemCount: itemTypes.size });
 })();

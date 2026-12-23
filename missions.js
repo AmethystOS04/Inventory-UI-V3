@@ -1681,7 +1681,8 @@
         const imbuedDamage = window.getItemImbueDamageBonus?.(selectedArenaItem, baseDamage) || 0;
         const perk = itemPerk(selectedArenaItem, rarity);
         const perkMultiplier = perk?.id === "impact" ? 1 + perk.value / 100 : 1;
-        return (baseDamage + imbuedDamage) * multiplier * perkMultiplier;
+        const customMultiplier = window.InventoryItemEffects?.getCustomDamageMultiplier(selectedArenaItem, rarity) || 1;
+        return (baseDamage + imbuedDamage) * multiplier * perkMultiplier * customMultiplier;
     }
 
     function selectedWeaponRarity() {
@@ -1709,6 +1710,48 @@
         }
     }
 
+    function applyCustomEffects(center, damage, includeArea) {
+        const effects = window.InventoryItemEffects?.getCustomEffects(selectedArenaItem, selectedWeaponRarity()) || [];
+        for (const effect of effects) {
+            const behavior = effect.behavior;
+            if (!behavior || behavior === "none") continue;
+            const radius = behavior === "dominance" ? 220 : 100;
+            const affected = includeArea ? enemies.filter(enemy => Math.hypot(enemy.x - center.x, enemy.y - center.y) <= radius) : [center];
+            if (behavior === "burn" || behavior === "void") {
+                for (const enemy of affected) {
+                    if (behavior === "burn") {
+                        enemy.burnTime = Math.max(enemy.burnTime || 0, Number(effect.duration) || 3);
+                        enemy.burnDamage = Math.max(enemy.burnDamage || 0, damage * (Number(effect.damageRate) || .12));
+                    } else {
+                        enemy.voidTime = Math.max(enemy.voidTime || 0, Number(effect.duration) || 3);
+                        enemy.voidDamage = Math.max(enemy.voidDamage || 0, damage * (Number(effect.damageRate) || .18));
+                    }
+                }
+            } else if (behavior === "frozen") {
+                affected.forEach(enemy => { enemy.frozen = Math.max(enemy.frozen || 0, Number(effect.duration) || 4); });
+            } else if (behavior === "shadow") {
+                ghostTime = Math.max(ghostTime, Number(effect.duration) || 3.5);
+            } else if (behavior === "gravity") {
+                enemies.forEach(enemy => {
+                    const dx = center.x - enemy.x;
+                    const dy = center.y - enemy.y;
+                    const distance = Math.hypot(dx, dy) || 1;
+                    if (distance <= 210) {
+                        enemy.x += dx / distance * Math.min(52, distance * .35);
+                        enemy.y += dy / distance * Math.min(52, distance * .35);
+                    }
+                });
+            } else if (behavior === "electric") {
+                const chains = enemies.filter(enemy => enemy !== center && Math.hypot(enemy.x - center.x, enemy.y - center.y) < 145).slice(0, 4);
+                lightningEffects.push({ x: center.x, y: center.y, life: .38, chains: chains.map(enemy => ({ x: enemy.x, y: enemy.y })) });
+                chains.forEach(enemy => damageEnemy(enemy, damage * .35, "#65eaff"));
+            } else if (behavior === "dominance") {
+                enemies.filter(enemy => enemy !== center && Math.hypot(enemy.x - center.x, enemy.y - center.y) <= 220)
+                    .forEach(enemy => damageEnemy(enemy, damage * 2, "#ff5ce4"));
+            }
+        }
+    }
+
     function rarityHitColor(rarity, fallback = "#d69cff") {
         return ({ magma: "#ff7138", flamed: "#ff7138", flame: "#ff7138", "magma+flamed": "#ff7138", gravity: "#ad8bff", shadow: "#7180c9", void: "#bd68ff", "void+": "#df55ff", frozen: "#68dfff", electric: "#65eaff", divine: "#ffe98a", mystical: "#d993ff", mythical: "#d993ff", dominance: "#ff5ce4", special: "#ffb65e" })[rarity] || fallback;
     }
@@ -1729,6 +1772,7 @@
                 });
             }
             applyRarityEffect(center, rarity, damage);
+            applyCustomEffects(center, damage, false);
             return;
         }
         const color = rarityHitColor(rarity);
@@ -1757,6 +1801,7 @@
         } else {
             applyRarityEffect(center, rarity, damage);
         }
+        applyCustomEffects(center, damage, includeArea);
     }
 
     function selectedArtifactDamage() {

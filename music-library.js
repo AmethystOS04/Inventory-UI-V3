@@ -43,6 +43,80 @@
         });
     }
 
+    function syncsafe(bytes, index) {
+        return ((bytes[index] & 0x7f) << 21) | ((bytes[index + 1] & 0x7f) << 14) | ((bytes[index + 2] & 0x7f) << 7) | (bytes[index + 3] & 0x7f);
+    }
+
+    function readLatin(bytes, start, end) {
+        return new TextDecoder("latin1").decode(bytes.subarray(start, end));
+    }
+
+    async function extractMp3Cover(blob) {
+        if (!(blob instanceof Blob) || blob.size < 16) return null;
+        const bytes = new Uint8Array(await blob.slice(0, Math.min(blob.size, 18_000_000)).arrayBuffer());
+        if (readLatin(bytes, 0, 3) !== "ID3") return null;
+        const version = bytes[3];
+        if (version < 2 || version > 4) return null;
+        const tagEnd = Math.min(bytes.length, 10 + syncsafe(bytes, 6));
+        let offset = 10;
+        if (bytes[5] & 0x40) {
+            if (version === 3 && offset + 4 <= tagEnd) offset += 4 + ((bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3]);
+            else if (version === 4 && offset + 4 <= tagEnd) offset += syncsafe(bytes, offset);
+        }
+        while (offset < tagEnd) {
+            const headerSize = version === 2 ? 6 : 10;
+            if (offset + headerSize > tagEnd) break;
+            const frameId = readLatin(bytes, offset, offset + (version === 2 ? 3 : 4));
+            if (!frameId.trim() || /[^A-Z0-9]/.test(frameId)) break;
+            const frameSize = version === 2
+                ? (bytes[offset + 3] << 16) | (bytes[offset + 4] << 8) | bytes[offset + 5]
+                : version === 4 ? syncsafe(bytes, offset + 4) : (bytes[offset + 4] << 24) | (bytes[offset + 5] << 16) | (bytes[offset + 6] << 8) | bytes[offset + 7];
+            const dataStart = offset + headerSize;
+            const frameEnd = Math.min(tagEnd, dataStart + frameSize);
+            if ((frameId === "APIC" || frameId === "PIC") && frameEnd > dataStart + 5) {
+                const encoding = bytes[dataStart];
+                let cursor = dataStart + 1;
+                let mime = "image/jpeg";
+                if (frameId === "PIC") {
+                    mime = readLatin(bytes, cursor, cursor + 3).toLowerCase() === "png" ? "image/png" : "image/jpeg";
+                    cursor += 3;
+                } else {
+                    const mimeStart = cursor;
+                    while (cursor < frameEnd && bytes[cursor] !== 0) cursor += 1;
+                    mime = readLatin(bytes, mimeStart, cursor) || mime;
+                    cursor += 1;
+                }
+                cursor += 1;
+                if (encoding === 1 || encoding === 2) {
+                    while (cursor + 1 < frameEnd && (bytes[cursor] !== 0 || bytes[cursor + 1] !== 0)) cursor += 2;
+                    cursor += 2;
+                } else {
+                    while (cursor < frameEnd && bytes[cursor] !== 0) cursor += 1;
+                    cursor += 1;
+                }
+                if (cursor < frameEnd) return new Blob([bytes.slice(cursor, frameEnd)], { type: mime });
+            }
+            if (!frameSize) break;
+            offset = frameEnd;
+        }
+        return null;
+    }
+
+    function applySongCover(index, coverBlob) {
+        if (coverBlob instanceof Blob && coverBlob.size) music.setSongCover(index, URL.createObjectURL(coverBlob));
+    }
+
+    async function scanBuiltinCovers() {
+        await Promise.all(music.songs.map(async (song, index) => {
+            if (!String(song.file || "").toLowerCase().endsWith(".mp3")) return;
+            try {
+                const response = await fetch(song.file, { headers: { Range: "bytes=0-18000000" }, cache: "force-cache" });
+                if (!response.ok) return;
+                applySongCover(index, await extractMp3Cover(await response.blob()));
+            } catch {}
+        }));
+    }
+
     function readPlaylists() {
         try {
             const value = JSON.parse(localStorage.getItem(playlistKey) || "[]");
@@ -58,11 +132,13 @@
     style.textContent = `
         #musicLibraryTools{display:grid;gap:9px;padding:11px;border:1px solid color-mix(in srgb,var(--reality-border,#00f7ff) 30%,transparent);border-radius:10px;background:rgba(0,0,0,.18)}
         #musicLibraryTools .music-library-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-        #musicLibraryTools input,#musicLibraryTools select,#musicLibraryTools textarea{min-width:0;padding:8px;border:1px solid #49385b;border-radius:7px;color:inherit;background:#0d0a13;font:inherit}
-        #musicLibraryTools input[type=file]{max-width:100%}
-        #musicLibraryTools textarea{width:100%;min-height:72px;resize:vertical}
         #musicLibraryTools .music-library-row>*{flex:1 1 130px}
         #musicLibraryTools button{padding:8px 10px;border:1px solid var(--reality-border,#00f7ff);border-radius:8px;color:var(--reality-accent-2,#70eaff);background:var(--reality-panel,#15121d);font:inherit;cursor:pointer}
+        #songPickerOptions .song-picker-option{display:flex;align-items:center;gap:10px;min-height:58px}
+        #songPickerOptions .song-picker-cover-slot{display:grid;place-items:center;width:44px;height:44px;flex:none;overflow:hidden;border:1px solid color-mix(in srgb,var(--reality-border,#00f7ff) 25%,transparent);border-radius:6px;background:rgba(0,0,0,.2)}
+        #songPickerOptions .song-picker-cover{display:block;width:100%;height:100%;object-fit:contain}
+        #songPickerOptions .song-picker-cover[hidden]{display:none}
+        #songPickerOptions .song-picker-label{min-width:0;overflow-wrap:anywhere}
         #musicLibraryStatus{min-height:16px;margin:0;color:var(--reality-accent-2,#70eaff);font-size:12px}
     `;
     document.head.append(style);
@@ -72,18 +148,11 @@
     tools.innerHTML = `
         <div class="music-library-row"><label>playlist <select id="musicPlaylistSelect" aria-label="choose a playlist"></select></label><input id="musicPlaylistName" maxlength="40" placeholder="new playlist name"><button id="createMusicPlaylist" type="button">create playlist</button><button id="deleteMusicPlaylist" type="button">delete playlist</button></div>
         <div class="music-library-row"><button id="addCurrentSongToPlaylist" type="button">add current song to playlist</button></div>
-        <div class="music-library-row"><label>upload song <input id="customMusicFile" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.flac,.aac,.webm"></label><input id="customMusicName" maxlength="100" placeholder="song name, optional"></div>
-        <label>lyrics, optional<textarea id="customMusicLyrics" placeholder="type lyrics or markdown here"></textarea></label>
-        <div class="music-library-row"><label>or choose lyrics file <input id="customMusicLyricsFile" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label><button id="uploadCustomMusic" type="button">save song to library</button></div>
         <p id="musicLibraryStatus" role="status" aria-live="polite"></p>`;
     dialog.querySelector(".song-picker-heading").after(tools);
 
     const playlistSelect = tools.querySelector("#musicPlaylistSelect");
     const playlistName = tools.querySelector("#musicPlaylistName");
-    const musicFile = tools.querySelector("#customMusicFile");
-    const lyricsFile = tools.querySelector("#customMusicLyricsFile");
-    const lyricsText = tools.querySelector("#customMusicLyrics");
-    const trackName = tools.querySelector("#customMusicName");
     status = tools.querySelector("#musicLibraryStatus");
 
     function getSelectedPlaylist() { return playlistSelect.value; }
@@ -104,7 +173,7 @@
         music.refreshPicker(indexes);
         if (!indexes.length) {
             const empty = document.createElement("p");
-            empty.textContent = "this playlist is empty — add a song from all songs or upload one";
+            empty.textContent = "this playlist is empty — add a song from all songs";
             empty.style.cssText = "margin:4px;color:var(--reality-muted,#aaa);font-size:13px";
             options.append(empty);
         }
@@ -150,64 +219,35 @@
         status.textContent = `${song.name} added to ${name}`;
     });
 
-    lyricsFile.addEventListener("change", () => {
-        const file = lyricsFile.files?.[0];
-        if (file && !/\.(txt|md|markdown)$/i.test(file.name)) {
-            lyricsFile.value = "";
-            status.textContent = "lyrics files must end in .txt, .md, or .markdown";
-        }
-    });
-
-    tools.querySelector("#uploadCustomMusic").addEventListener("click", async () => {
-        const file = musicFile.files?.[0];
-        const lyricDocument = lyricsFile.files?.[0];
-        if (!file) { status.textContent = "choose an audio file first"; return; }
-        if (!file.type.startsWith("audio/") && !/\.(mp3|ogg|wav|m4a|flac|aac|webm)$/i.test(file.name)) {
-            status.textContent = "choose a supported audio file";
-            return;
-        }
-        if (lyricDocument && !/\.(txt|md|markdown)$/i.test(lyricDocument.name)) {
-            status.textContent = "lyrics files must end in .txt, .md, or .markdown";
-            return;
-        }
-        try {
-            const typedLyrics = lyricsText.value;
-            const lyrics = typedLyrics.trim() ? typedLyrics : lyricDocument ? await lyricDocument.text() : "";
-            const id = `custom:${crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`}`;
-            const name = trackName.value.trim() || file.name.replace(/\.[^.]+$/, "");
-            const record = { id, name, blob: file, lyrics, hasCustomLyrics: Boolean(typedLyrics.trim() || lyricDocument) };
-            await saveTrack(record);
-            const song = { libraryId: id, file: URL.createObjectURL(file), name, lyrics, hasCustomLyrics: record.hasCustomLyrics };
-            music.songs.push(song);
-            const selected = getSelectedPlaylist();
-            if (selected) {
-                const lists = readPlaylists();
-                const list = lists.find(entry => entry.name === selected);
-                if (list && !list.trackIds.includes(id)) list.trackIds.push(id);
-                savePlaylists(lists);
-            }
-            renderPicker();
-            music.play(music.songs.length - 1);
-            musicFile.value = "";
-            lyricsFile.value = "";
-            lyricsText.value = "";
-            trackName.value = "";
-            status.textContent = `song ${name} saved to this browser and started`;
-        } catch (error) {
-            status.textContent = error.message || "could not add that song";
-        }
-    });
-
-    (async () => {
+    async function loadCustomTracks() {
         try {
             for (const record of await readTracks()) {
                 if (music.songs.some(song => song.libraryId === record.id) || !(record.blob instanceof Blob)) continue;
-                music.songs.push({ libraryId: record.id, file: URL.createObjectURL(record.blob), name: record.name, lyrics: record.lyrics || "", hasCustomLyrics: record.hasCustomLyrics === true });
+                const cover = record.cover instanceof Blob ? record.cover : await extractMp3Cover(record.blob);
+                if (cover && !(record.cover instanceof Blob)) {
+                    record.cover = cover;
+                    await saveTrack(record);
+                }
+                const index = music.songs.length;
+                const isVideo = record.isVideo === true || record.blob.type === "video/mp4" || /\.mp4$/i.test(record.name || "");
+                const song = { libraryId: record.id, file: URL.createObjectURL(record.blob), name: record.name, coverUrl: cover ? URL.createObjectURL(cover) : "", lyrics: record.lyrics || "", hasCustomLyrics: record.hasCustomLyrics === true, isVideo };
+                music.songs.push(song);
+                if (cover) music.setSongCover(index, song.coverUrl);
             }
             renderPicker();
         } catch (error) {
             status.textContent = error.message || "local music storage is unavailable";
         }
-    })();
+    }
+
+    if ("BroadcastChannel" in window) {
+        const channel = new BroadcastChannel("inventoryMusicLibraryV1");
+        channel.addEventListener("message", event => {
+            if (event.data?.type === "library-changed") loadCustomTracks();
+        });
+    }
+    dialog.addEventListener("close", loadCustomTracks);
+    loadCustomTracks();
     renderPicker();
+    scanBuiltinCovers();
 })();

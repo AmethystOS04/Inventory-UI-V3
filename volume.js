@@ -46,6 +46,10 @@ const songs = [
     {
         file: "coffee.mp3",
         name: "Coffee - Good Kid"
+    },
+    {
+        file: "cicada.mp3",
+        name: "Cicada - Good Kid"
     }
 
 
@@ -58,6 +62,8 @@ const volumeStorageKey = "inventoryMusicVolumeV1";
 let currentSong = -1;
 let hasStartedPlayback = false;
 let songPool = null;
+let shuffleBag = [];
+let shufflePoolSignature = "";
 const storedVolume = localStorage.getItem(volumeStorageKey);
 let savedVolume = storedVolume === null ? 50 : Number(storedVolume);
 if (!Number.isFinite(savedVolume) || savedVolume < 0 || savedVolume > 100) savedVolume = 50;
@@ -103,8 +109,10 @@ function publishSong(index) {
     window.inventoryCurrentSong = {
         file: songs[index].file,
         name: songs[index].name,
+        coverUrl: songs[index].coverUrl || "",
         lyrics: songs[index].lyrics || "",
-        hasCustomLyrics: songs[index].hasCustomLyrics === true
+        hasCustomLyrics: songs[index].hasCustomLyrics === true,
+        isVideo: songs[index].isVideo === true
     };
     window.dispatchEvent(new CustomEvent("inventory-song-change", {
         detail: window.inventoryCurrentSong
@@ -127,10 +135,16 @@ function startSong(index) {
 
 function playRandomSong() {
     const available = songPool?.length ? songPool : songs.map((_, index) => index);
-    let newSong;
-    do {
-        newSong = available[Math.floor(Math.random() * available.length)];
-    } while (newSong === currentSong && available.length > 1);
+    const signature = available.join(",");
+    if (signature !== shufflePoolSignature) {
+        shufflePoolSignature = signature;
+        shuffleBag = [];
+    }
+    if (!shuffleBag.length) shuffleBag = available.slice().sort(() => Math.random() - 0.5);
+    if (shuffleBag.length > 1 && shuffleBag[shuffleBag.length - 1] === currentSong) {
+        [shuffleBag[shuffleBag.length - 1], shuffleBag[0]] = [shuffleBag[0], shuffleBag[shuffleBag.length - 1]];
+    }
+    const newSong = shuffleBag.pop();
     startSong(newSong);
 }
 
@@ -143,7 +157,19 @@ function buildSongPicker(songIndexes = null) {
         const option = document.createElement("button");
         option.type = "button";
         option.className = "song-picker-option";
-        option.textContent = song.name;
+        option.dataset.songIndex = String(index);
+        const coverSlot = document.createElement("span");
+        coverSlot.className = "song-picker-cover-slot";
+        const cover = document.createElement("img");
+        cover.className = "song-picker-cover";
+        cover.alt = "";
+        cover.hidden = !song.coverUrl;
+        if (song.coverUrl) cover.src = song.coverUrl;
+        coverSlot.append(cover);
+        const label = document.createElement("span");
+        label.className = "song-picker-label";
+        label.textContent = song.name;
+        option.append(coverSlot, label);
         option.addEventListener("click", () => {
             startSong(index);
             pickerDialog.close();
@@ -200,6 +226,25 @@ window.InventoryMusic = {
     songs,
     play: startSong,
     refreshPicker: buildSongPicker,
-    setSongPool: indexes => { songPool = Array.isArray(indexes) ? indexes.slice() : null; },
+    setSongCover: (index, coverUrl) => {
+        const song = songs[index];
+        if (!song) return;
+        song.coverUrl = coverUrl || "";
+        const option = pickerOptions.querySelector(`[data-song-index="${index}"]`);
+        const image = option?.querySelector(".song-picker-cover");
+        if (image) {
+            image.hidden = !song.coverUrl;
+            image.src = song.coverUrl || "";
+        }
+        if (currentSong === index && window.inventoryCurrentSong) {
+            window.inventoryCurrentSong.coverUrl = song.coverUrl;
+            window.dispatchEvent(new CustomEvent("inventory-song-cover", { detail: window.inventoryCurrentSong }));
+        }
+    },
+    setSongPool: indexes => {
+        songPool = Array.isArray(indexes) ? indexes.slice() : null;
+        shufflePoolSignature = "";
+        shuffleBag = [];
+    },
     getCurrentSong: () => currentSong
 };

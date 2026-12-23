@@ -469,7 +469,7 @@
       title.textContent = item.name;
       kind.textContent = "item preview";
       const image = safeImageUrl(item.image);
-      body.innerHTML = `<article class="preview-entity item-preview">${image ? `<img src="${esc(image)}" alt="${esc(item.name)}">` : ""}<div><p>${esc(item.description || "no description in the catalog")}</p><div class="tag-row"><span class="tag">rarity ${esc(item.rarity || "unrated")}</span><span class="tag">damage ${esc(item.damage || "0")}</span><span class="tag">max level ${esc(item.max_level || "0")}</span><span class="tag">${unlockedItems.has(item.name.toLowerCase()) ? "unlocked in v3" : "not unlocked in v3"}</span></div></div></article>`;
+      body.innerHTML = `<article class="preview-entity item-preview">${image ? `<img src="${esc(image)}" alt="${esc(item.name)}">` : ""}<div><p>${esc(item.description || "no description in the catalog")}</p><div class="tag-row"><span class="tag">rarities ${rarityMarkup(item)}</span><span class="tag">damage ${esc(item.damage || "0")}</span><span class="tag">max level ${esc(item.max_level || "0")}</span><span class="tag">${unlockedItems.has(item.name.toLowerCase()) ? "unlocked in v3" : "not unlocked in v3"}</span></div>${itemEffectsMarkup(item)}</div></article>`;
       actions.innerHTML = `<button type="button" data-preview-open-item="${esc(item.name)}">open item wiki</button>`;
     } else if (type === "badge") {
       const badge = badgeCatalog.find(entry => String(entry.id).toLowerCase() === String(target).trim().toLowerCase() || entry.name.trim().toLowerCase() === String(target).trim().toLowerCase());
@@ -672,8 +672,8 @@
     const itemPages = Array.isArray(wikiPages[item.name.toLowerCase()]) ? wikiPages[item.name.toLowerCase()] : [];
     const activeSubpage = itemPages.find(page => page.id === activeSubpageId);
     const displayName = family ? family.id === "crucibles" ? "Crucible" : family.id === "electric-hammer" ? "Electric Hammer" : "Stormlander" : item.name;
-    const itemFacts = [["variant", item.name], ["rarity", item.rarity || "unrated"], ["damage", item.damage || "0"], ["maximum level", item.max_level || "0"], ["resilience", item.resilience ?? "0"], ...(item.artifact_power && item.artifact_power !== "0" ? [["artifact power", item.artifact_power]] : []), ...(item.event ? [["event", item.event]] : [])];
-    $("#itemArticle").innerHTML = `<h1 class="article-title">${esc(displayName)}</h1><article class="item-article"><aside class="item-infobox"><h2>${esc(displayName)}</h2>${images}<table>${itemFacts.map(([label, value]) => `<tr><th>${esc(label)}</th><td>${esc(value)}</td></tr>`).join("")}<tr><th>v3 status</th><td>${owned ? "unlocked" : "locked"}</td></tr></table></aside><div class="item-article-head"><p class="article-lead">${esc(item.description || "no description in the catalog")}</p></div></article>`;
+    const itemFacts = [["variant", item.name], ["rarities", rarityMarkup(item)], ["damage", item.damage || "0"], ["maximum level", item.max_level || "0"], ["resilience", item.resilience ?? "0"], ...(item.artifact_power && item.artifact_power !== "0" ? [["artifact power", item.artifact_power]] : []), ...(item.event ? [["event", item.event]] : [])];
+    $("#itemArticle").innerHTML = `<h1 class="article-title">${esc(displayName)}</h1><article class="item-article"><aside class="item-infobox"><h2>${esc(displayName)}</h2>${images}<table>${itemFacts.map(([label, value]) => `<tr><th>${esc(label)}</th><td>${label === "rarities" ? value : esc(value)}</td></tr>`).join("")}<tr><th>v3 status</th><td>${owned ? "unlocked" : "locked"}</td></tr></table></aside><div class="item-article-head"><p class="article-lead">${esc(item.description || "no description in the catalog")}</p>${itemEffectsMarkup(item)}</div></article>`;
     $("#wikiSubpageList").innerHTML = itemPages.length ? itemPages.map(page => `<button type="button" class="subpage-link ${page.id === activeSubpageId ? "active" : ""}" data-open-subpage="${esc(page.id)}">${esc(page.title)}</button>`).join("") : `<p class="muted">no pages for this item yet</p>`;
     $("#wikiSubpageContent").innerHTML = activeSubpage ? `<article class="article-card"><span class="card-kicker">${esc(item.name)} wiki page</span><h2>${esc(activeSubpage.title)}</h2><div class="wiki-prose">${renderMarkdown(activeSubpage.content)}</div></article>` : `<p class="muted">choose a page or add one for this item</p>`;
     if (resetEditor) {
@@ -760,6 +760,26 @@
     return artifactNames.has(String(item.name).trim().toLowerCase());
   }
 
+  function itemRarities(item) {
+    return String(item?.rarity || "unrated").split(/\s*\|\s*|\s*,\s*|\r?\n/).map(value => value.trim()).filter(Boolean);
+  }
+
+  function rarityMarkup(item) {
+    return `<span class="wiki-rarity-tags">${itemRarities(item).map(rarity => `<span class="wiki-rarity-tag">${esc(rarity)}</span>`).join("")}</span>`;
+  }
+
+  function itemEffectsMarkup(item) {
+    const effects = window.InventoryItemEffects;
+    if (!effects) return "";
+    if (item.item_type) effects.setItemType(item.name, item.item_type);
+    const entries = effects.resolve(item.name, item.rarity);
+    if (!entries.length) return "";
+    return `<section class="wiki-item-effects"><h2>effects</h2><ul>${entries.map(entry => {
+      const icon = safeImageUrl(entry.icon);
+      return `<li>${icon ? `<img src="${esc(icon)}" alt="" loading="lazy">` : ""}<span><strong>${esc(entry.title)}</strong><small>${esc(entry.description)}</small></span></li>`;
+    }).join("")}</ul></section>`;
+  }
+
   const artifactNames = new Set(["corrupted beacon", "corrupted beacon (mcdii)", "void stabilizer", "ghost cloak", "updraft tome", "thundering quiver", "flaming quiver", "lightning rod", "lightning rod (mcdii)", "firework arrow (mcdii)"]);
 
   function renderItemCard(variants, selectedName) {
@@ -768,7 +788,7 @@
     const family = familyFor(item);
     const heading = family ? ({ crucibles: "Crucible", "electric-hammer": "Electric Hammer", stormlander: "Stormlander" })[family.id] : item.name;
     const owned = unlockedItems.has(item.name.toLowerCase());
-    return `<article class="item-card"><div class="item-top"><img src="${esc(item.image)}" alt="" loading="lazy"><div><h2>${esc(heading)}</h2><p>${esc(item.rarity || "unrated")}${/true|yes|1/i.test(item.seasonal) ? " · seasonal" : ""}</p></div></div>${selector}<p class="item-description">${esc(item.description || "no description in the catalog")}</p><div class="tag-row"><span class="tag">${owned ? "unlocked in v3" : "not unlocked"}</span><span class="tag">damage ${esc(item.damage || "0")}</span><span class="tag">max level ${esc(item.max_level || "0")}</span><span class="tag">resilience ${esc(item.resilience ?? "0")}</span>${item.artifact_power && item.artifact_power !== "0" ? `<span class="tag">artifact power ${esc(item.artifact_power)}</span>` : ""}${item.soul_usage && item.soul_usage !== "None" ? `<span class="tag">souls ${esc(item.soul_usage)}</span>` : ""}${item.event ? `<span class="tag">event ${esc(item.event)}</span>` : ""}</div><button class="open-item-page" type="button" data-open-item="${esc(item.name)}">open item wiki</button></article>`;
+    return `<article class="item-card"><div class="item-top"><img src="${esc(item.image)}" alt="" loading="lazy"><div><h2>${esc(heading)}</h2><p>${rarityMarkup(item)}${/true|yes|1/i.test(item.seasonal) ? " · seasonal" : ""}</p></div></div>${selector}<p class="item-description">${esc(item.description || "no description in the catalog")}</p><div class="tag-row"><span class="tag">${owned ? "unlocked in v3" : "not unlocked"}</span><span class="tag">damage ${esc(item.damage || "0")}</span><span class="tag">max level ${esc(item.max_level || "0")}</span><span class="tag">resilience ${esc(item.resilience ?? "0")}</span>${item.artifact_power && item.artifact_power !== "0" ? `<span class="tag">artifact power ${esc(item.artifact_power)}</span>` : ""}${item.soul_usage && item.soul_usage !== "None" ? `<span class="tag">souls ${esc(item.soul_usage)}</span>` : ""}${item.event ? `<span class="tag">event ${esc(item.event)}</span>` : ""}</div><button class="open-item-page" type="button" data-open-item="${esc(item.name)}">open item wiki</button></article>`;
   }
 
   function rarityEntries() {
@@ -1340,12 +1360,15 @@
     fetch("items.csv", { cache: "no-store" }).then(response => response.ok ? response.text() : ""),
     fetch("hardcoded-items.csv", { cache: "no-store" }).then(response => response.ok ? response.text() : ""),
     fetch("inv%20v3.html", { cache: "no-store" }).then(response => response.ok ? response.text() : ""),
-    fetch("wiki-content.json", { cache: "no-store" }).then(response => response.ok ? response.json() : {})
-  ]).then(([csvText, hardcodedCsvText, pageText, publicWiki]) => {
+    fetch("wiki-content.json", { cache: "no-store" }).then(response => response.ok ? response.json() : {}),
+    fetch("custom-effects.json", { cache: "no-store" }).then(response => response.ok ? response.json() : [])
+  ]).then(([csvText, hardcodedCsvText, pageText, publicWiki, customEffects]) => {
     const catalogItems = csvText ? parseCsv(csvText) : [];
     const hardcodedItems = hardcodedCsvText ? parseCsv(hardcodedCsvText) : [];
     const baseItems = pageText ? parseBaseItems(pageText) : [];
     items = mergeItems(baseItems, [...hardcodedItems, ...catalogItems]);
+    for (const item of items) if (item.item_type) window.InventoryItemEffects?.setItemType(item.name, item.item_type);
+    window.InventoryItemEffects?.setPublishedCustomEffects(customEffects);
     window.INVENTORY_WIKI_CONTENT = publicWiki;
     loadWikiDocument();
     applyRemovedBuiltinSections();
