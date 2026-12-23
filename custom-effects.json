@@ -1,0 +1,98 @@
+[
+  {
+    "id": "effect-mxw6yaba-qflopm",
+    "name": "Rip and Tear",
+    "itemType": "melee",
+    "rarity": "dominance",
+    "description": "RIP AND TEAR UNTIL ITS DONE!!",
+    "icon": "GameplayEffects/T_ChainSwordBreak_Icon.png",
+    "damageBonus": 99.0,
+    "behavior": "none",
+    "duration": 3.0,
+    "damageRate": 0.12
+  },
+  {
+    "id": "effect-mxw72og0-f50ow7",
+    "name": "storm charger",
+    "itemType": "melee",
+    "rarity": "electric",
+    "description": "hit your enemies with an electric chain",
+    "icon": "LightningStrike.png",
+    "damageBonus": 43.0,
+    "behavior": "electric",
+    "duration": 3.0,
+    "damageRate": 0.12
+  },
+  {
+    "id": "effect-mxw75abz-pbis8v",
+    "name": "shadow cloaker",
+    "itemType": "projectile",
+    "rarity": "shadow",
+    "description": "shadow cloak past mobs",
+    "icon": "T_Buff_ShadowForm_Icon.png",
+    "damageBonus": 0,
+    "behavior": "shadow",
+    "duration": 30.0,
+    "damageRate": 0.12
+  },
+  {
+    "id": "effect-mxw7c09m-6ovfyz",
+    "name": "puller",
+    "itemType": "artifact",
+    "rarity": "any",
+    "description": "pulls your enemies in",
+    "icon": "Worldmap Icons/T_UI_Icon_Rift.png",
+    "damageBonus": 0,
+    "behavior": "gravity",
+    "duration": 8.5,
+    "damageRate": 0.12
+  },
+  {
+    "id": "effect-mxw7f3ex-25uxrd",
+    "name": "the end",
+    "itemType": "bow",
+    "rarity": "dominance",
+    "description": "300 secs of dominance splash\n777 damage bonus",
+    "icon": "Trials/T_UI_Icon_Dungeon_Trial_Weekly.png",
+    "damageBonus": 777.0,
+    "behavior": "dominance",
+    "duration": 60,
+    "damageRate": 0.12
+  },
+  {
+    "id": "effect-mxw7lt47-gni00t",
+    "name": "freezing arrows",
+    "itemType": "bow",
+    "rarity": "frozen",
+    "description": "makes your arrows even more freezing",
+    "icon": "InventoryIcons/bullitpoint_cooldown.png",
+    "damageBonus": 0,
+    "behavior": "frozen",
+    "duration": 6.0,
+    "damageRate": 0.12
+  },
+  {
+    "id": "effect-mxw8iel1-i3xmwp",
+    "name": "Energizer",
+    "itemType": "melee",
+    "rarity": "void",
+    "description": "boosts your weapon damage\nand adds a dominance splash",
+    "icon": "MissionSelectMap/asset_indicator_level1.png",
+    "damageBonus": 80.0,
+    "behavior": "dominance",
+    "duration": 7.5,
+    "damageRate": 0.36
+  },
+  {
+    "id": "effect-mxw8ky2x-ozp9gp",
+    "name": "soul gatherer",
+    "itemType": "any",
+    "rarity": "any",
+    "description": "gather your souls easier",
+    "icon": "InventoryIcons/soulicon_scoll.png",
+    "damageBonus": 0,
+    "behavior": "dominance",
+    "duration": 12.5,
+    "damageRate": 0.12
+  }
+]

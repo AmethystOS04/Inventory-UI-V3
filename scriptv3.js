@@ -349,6 +349,8 @@ function showItem(
         forgotten: "#362424", gravity: "#ee35ff", dominance: "#ffa2ee", shadow: "#5c1082",
         seasonal: "#ff0381", special: "#007bff", none: "#7b2828"
     };
+    const appliedRarities = String(rarity || "common").split(/\s*\|\s*|\s*,\s*|\r?\n/).map(value => value.trim()).filter(Boolean);
+    const primaryRarity = appliedRarities[0] || "common";
     const selectedCard = Array.from(document.querySelectorAll(".items .item")).find(card =>
         card.dataset.itemName === name || (card.getAttribute("onclick") || "").includes(`'${String(name).replace(/'/g, "\\'")}'`)
     );
@@ -359,7 +361,7 @@ function showItem(
         selectedCard.dataset.damage = String(damage);
         selectedCard.dataset.resilience = String(resilience);
         selectedCard.dataset.artifactPower = String(Number(artifactEffectPower) || 0);
-        selectedCard.style.setProperty("--item-selection-color", raritySelectionColors[String(rarity).trim().toLowerCase()] || "#ffffff");
+        selectedCard.style.setProperty("--item-selection-color", raritySelectionColors[primaryRarity.toLowerCase()] || "#ffffff");
         selectedCard.classList.add("selected");
     }
 
@@ -381,7 +383,28 @@ iconEl.dataset.itemName = name;
 
     nameEl.textContent = name;
     dmgEl.textContent = damage;
-    rarityEl.textContent = rarity;
+    rarityEl.textContent = primaryRarity;
+    const rarityToggle = document.getElementById("rarityToggle");
+    const rarityDetails = document.getElementById("rarityDetails");
+    if (rarityToggle && rarityDetails) {
+        if (!rarityToggle.dataset.bound) {
+            rarityToggle.addEventListener("click", () => {
+                rarityDetails.hidden = !rarityDetails.hidden;
+                rarityDetails.style.display = rarityDetails.hidden ? "none" : "block";
+                rarityToggle.textContent = rarityDetails.hidden ? "⌄" : "⌃";
+                rarityToggle.setAttribute("aria-expanded", String(!rarityDetails.hidden));
+            });
+            rarityToggle.dataset.bound = "true";
+        }
+        rarityToggle.hidden = appliedRarities.length < 2;
+        rarityToggle.textContent = rarityDetails.hidden ? "⌄" : "⌃";
+        rarityToggle.setAttribute("aria-expanded", String(!rarityDetails.hidden));
+        rarityDetails.textContent = appliedRarities.slice(1).join(" · ");
+        rarityDetails.hidden = true;
+        rarityDetails.style.display = "none";
+        rarityToggle.textContent = "⌄";
+        rarityToggle.setAttribute("aria-expanded", "false");
+    }
     resilienceEl.textContent = resilience;
     artifactEffectPowerEl.textContent = artifactEffectPower;
     seasonalEventEl.textContent = seasonalEvent;
@@ -494,7 +517,7 @@ if(maxLvl === "∞"){
     powerEl.style.color = "#00ff88";
     powerEl.style.textShadow = "0 0 8px #00A303";
 }
-    let r = String(rarity || "").trim().toLowerCase();
+    let r = primaryRarity.toLowerCase();
 
     // reset
     nameEl.style.color = "white";

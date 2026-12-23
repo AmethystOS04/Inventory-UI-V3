@@ -1,0 +1,287 @@
+{
+  "id": "custom-1797212767381-2uxm1",
+  "name": "Star Gazer",
+  "realm": "4",
+  "health": 600,
+  "speed": 35,
+  "damage": 8,
+  "size": 21,
+  "elements": [
+    {
+      "id": "part-1797212798607",
+      "name": "rect part",
+      "type": "circle",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 60,
+      "rotation": 0,
+      "color": "#dfc543",
+      "animation": {
+        "state": "idle",
+        "motion": "keyframe",
+        "orbitRadius": 42,
+        "orbitSpeed": 1.5,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": true
+      }
+    },
+    {
+      "id": "part-1797212826736",
+      "name": "rect part",
+      "type": "circle",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 38,
+      "rotation": 0,
+      "color": "#46d8df",
+      "animation": {
+        "state": "idle",
+        "motion": "orbit",
+        "orbitRadius": 83,
+        "orbitSpeed": 2.9,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": true
+      }
+    },
+    {
+      "id": "part-1797212843459",
+      "name": "rect part",
+      "type": "star",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 38,
+      "rotation": 0,
+      "color": "#46d8df",
+      "animation": {
+        "state": "idle",
+        "motion": "orbit",
+        "orbitRadius": 138,
+        "orbitSpeed": 4.3,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": true
+      }
+    },
+    {
+      "id": "part-1797212874151",
+      "name": "rect part",
+      "type": "hexagon",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 38,
+      "rotation": 0,
+      "color": "#46d8df",
+      "animation": {
+        "state": "idle",
+        "motion": "orbit",
+        "orbitRadius": 42,
+        "orbitSpeed": 2.6,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": true
+      }
+    },
+    {
+      "id": "part-1797212891041",
+      "name": "rect part",
+      "type": "ring",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 38,
+      "rotation": 0,
+      "color": "#46d8df",
+      "animation": {
+        "state": "idle",
+        "motion": "orbit",
+        "orbitRadius": 76,
+        "orbitSpeed": 4.8,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": true
+      }
+    },
+    {
+      "id": "part-1797212908338",
+      "name": "rect part",
+      "type": "star",
+      "src": "",
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 38,
+      "rotation": 0,
+      "color": "#ff0000",
+      "animation": {
+        "state": "idle",
+        "motion": "orbit",
+        "orbitRadius": 136,
+        "orbitSpeed": 7.5,
+        "orbitSpin": true,
+        "fromRotation": -4,
+        "toRotation": 4,
+        "fromY": 0,
+        "toY": -3,
+        "fromScale": 1,
+        "toScale": 1.08,
+        "duration": 1,
+        "loop": true
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "id": "attack-1797212940088",
+      "name": "returning orbit throw",
+      "type": "orbit-throw",
+      "cooldown": 3,
+      "damage": 12,
+      "range": 420,
+      "speed": 320,
+      "repeats": 1,
+      "elementIds": [
+        "part-1797212826736",
+        "part-1797212843459",
+        "part-1797212874151",
+        "part-1797212891041",
+        "part-1797212908338"
+      ]
+    },
+    {
+      "id": "attack-1797212940936",
+      "name": "shoot",
+      "type": "projectile",
+      "cooldown": 3,
+      "damage": 12,
+      "range": 420,
+      "speed": 320,
+      "repeats": 1,
+      "elementIds": [
+        "part-1797212826736",
+        "part-1797212843459",
+        "part-1797212874151",
+        "part-1797212891041",
+        "part-1797212908338"
+      ]
+    },
+    {
+      "id": "attack-1797212941205",
+      "name": "charge",
+      "type": "charge",
+      "cooldown": 3,
+      "damage": 12,
+      "range": 420,
+      "speed": 320,
+      "repeats": 1,
+      "elementIds": [
+        "part-1797212826736",
+        "part-1797212843459",
+        "part-1797212874151",
+        "part-1797212891041",
+        "part-1797212908338"
+      ]
+    },
+    {
+      "id": "attack-1797212941555",
+      "name": "expandpluse",
+      "type": "pulse",
+      "cooldown": 3,
+      "damage": 12,
+      "range": 420,
+      "speed": 320,
+      "repeats": 1,
+      "elementIds": [
+        "part-1797212826736",
+        "part-1797212843459",
+        "part-1797212874151",
+        "part-1797212891041",
+        "part-1797212908338"
+      ]
+    },
+    {
+      "id": "attack-1797212941735",
+      "name": "returning orbit throw",
+      "type": "orbit-throw",
+      "cooldown": 3,
+      "damage": 12,
+      "range": 420,
+      "speed": 320,
+      "repeats": 1,
+      "elementIds": [
+        "part-1797212826736",
+        "part-1797212843459",
+        "part-1797212874151",
+        "part-1797212891041",
+        "part-1797212908338"
+      ]
+    },
+    {
+      "id": "attack-1797212941898",
+      "name": "returning orbit throw",
+      "type": "orbit-throw",
+      "cooldown": 3,
+      "damage": 12,
+      "range": 420,
+      "speed": 320,
+      "repeats": 1,
+      "elementIds": [
+        "part-1797212826736",
+        "part-1797212843459",
+        "part-1797212874151",
+        "part-1797212891041",
+        "part-1797212908338"
+      ]
+    }
+  ],
+  "combatScene": {
+    "player": {
+      "x": 0.76,
+      "y": 0.64
+    },
+    "mob": {
+      "x": 0.607484076433121,
+      "y": 0.6761904761904762
+    }
+  }
+}

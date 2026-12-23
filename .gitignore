@@ -3,6 +3,7 @@ serve
 
 # local owner-only editors
 item-editor.html
+effect-editor.html
 event-editor.html
 quest-editor.html
 save-editor.html
@@ -11,6 +12,7 @@ item-editor.ico
 item-editor-icon.png
 v3ico-quest-editor.png
 changelog-editor.html
+music-editor.html
 
 # random ahh stuff
 image.html

@@ -13,7 +13,7 @@
         });
         card.classList.add("selected");
         requestAnimationFrame(() => {
-            const rarity = (card.dataset.rarity || document.getElementById("rarity")?.textContent || "").trim().toLowerCase();
+            const rarity = (card.dataset.rarity || document.getElementById("rarity")?.textContent || "").split(/\s*\|\s*|\s*,\s*|\r?\n/)[0].trim().toLowerCase();
             const color = {
                 common: "#aaaaaa", rare: "#3aa0ff", epic: "#a335ee", electric: "#00ffff",
                 unique: "#ff9a00", magma: "#ff6600", terror: "#9900d1", dark: "#4b2d63",
@@ -89,6 +89,8 @@
 
     function addItem(item) {
         if (!item.name || !item.image) return;
+
+        if (item.item_type) window.InventoryItemEffects?.setItemType(item.name, item.item_type);
 
         const seasonal = parseBoolean(item.seasonal);
         const args = [

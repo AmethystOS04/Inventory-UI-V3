@@ -3,40 +3,81 @@
   "project": "Inventory UI",
   "versions": [
     {
-      "version": "3.6.2",
-      "date": "2026-12-10",
-      "title": "tiny update",
-      "status": "published",
-      "summary": "added new song",
-      "sections": [
-        {
-          "id": "songs",
-          "type": "added",
-          "title": "songs",
-          "description": "added coffee to the song list",
-          "status": "ready"
-        }
-      ]
-    },
-    {
       "version": "3.6.1",
-      "date": "2026-12-06",
-      "title": "v3.6.1",
+      "date": "2026-12-22",
+      "title": "christmas update",
       "status": "published",
-      "summary": "mini update\n",
+      "summary": "v3 changes include items, rarities, and effects, open world and map content, music and lyrics, wiki, saving and loadouts, quests and arena, v3 interface and gameplay, other v3 changes",
       "sections": [
         {
-          "id": "open-world",
-          "type": "changed",
-          "title": "open world",
-          "description": "added the option to change your character via image",
-          "status": "ready"
+          "id": "auto-items",
+          "type": "added",
+          "title": "items, rarities, and effects",
+          "description": "item catalog data, item details, rarity handling, and effects were updated",
+          "status": "ready",
+          "owner": "auto"
         },
         {
-          "id": "the-archives",
+          "id": "auto-open-world",
           "type": "added",
-          "title": "The Archives",
-          "description": "view and vist the last **2 versions** of inv ui\nalso has:\nreality selector\nand volume controls",
+          "title": "open world and map content",
+          "description": "open world systems and related areas, maps, mobs, and quest assets were updated",
+          "status": "ready",
+          "owner": "auto"
+        },
+        {
+          "id": "music-and-lyrics",
+          "type": "added",
+          "title": "music and lyrics",
+          "description": "song playback and lyrics support were updated, including music and lyric files\n\nnew song: Cicada - Good Kid\nnew video: Cicada (Official Video) - Good Kid",
+          "status": "ready",
+          "owner": "auto"
+        },
+        {
+          "id": "auto-wiki",
+          "type": "changed",
+          "title": "wiki",
+          "description": "the in-game wiki and its supporting content were updated",
+          "status": "ready",
+          "owner": "auto"
+        },
+        {
+          "id": "auto-saving",
+          "type": "changed",
+          "title": "saving and loadouts",
+          "description": "saved progress and loadout support were updated",
+          "status": "ready",
+          "owner": "auto"
+        },
+        {
+          "id": "auto-quests-arena",
+          "type": "added",
+          "title": "quests and arena",
+          "description": "quest and arena systems and their related content were updated",
+          "status": "ready",
+          "owner": "auto"
+        },
+        {
+          "id": "auto-v3",
+          "type": "changed",
+          "title": "v3 interface and gameplay",
+          "description": "the main v3 interface and gameplay were updated",
+          "status": "ready",
+          "owner": "auto"
+        },
+        {
+          "id": "auto-other",
+          "type": "changed",
+          "title": "other v3 changes",
+          "description": "additional v3 content and supporting assets were updated",
+          "status": "ready",
+          "owner": "auto"
+        },
+        {
+          "id": "notes",
+          "type": "notes",
+          "title": "notes",
+          "description": "in future v3 it will face a new beginning..\nnew name\nnew icons\njust a new identity in general because it's no longer just a inventory UI..",
           "status": "ready"
         }
       ]
