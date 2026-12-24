@@ -6,10 +6,7 @@
     "rarity": "dominance",
     "description": "RIP AND TEAR UNTIL ITS DONE!!",
     "icon": "GameplayEffects/T_ChainSwordBreak_Icon.png",
-    "damageBonus": 99.0,
-    "behavior": "none",
-    "duration": 3.0,
-    "damageRate": 0.12
+    "damageBonus": 99
   },
   {
     "id": "effect-mxw72og0-f50ow7",
@@ -18,9 +15,9 @@
     "rarity": "electric",
     "description": "hit your enemies with an electric chain",
     "icon": "LightningStrike.png",
-    "damageBonus": 43.0,
+    "damageBonus": 43,
     "behavior": "electric",
-    "duration": 3.0,
+    "duration": 3,
     "damageRate": 0.12
   },
   {
@@ -32,7 +29,7 @@
     "icon": "T_Buff_ShadowForm_Icon.png",
     "damageBonus": 0,
     "behavior": "shadow",
-    "duration": 30.0,
+    "duration": 30,
     "damageRate": 0.12
   },
   {
@@ -54,7 +51,7 @@
     "rarity": "dominance",
     "description": "300 secs of dominance splash\n777 damage bonus",
     "icon": "Trials/T_UI_Icon_Dungeon_Trial_Weekly.png",
-    "damageBonus": 777.0,
+    "damageBonus": 777,
     "behavior": "dominance",
     "duration": 60,
     "damageRate": 0.12
@@ -68,7 +65,7 @@
     "icon": "InventoryIcons/bullitpoint_cooldown.png",
     "damageBonus": 0,
     "behavior": "frozen",
-    "duration": 6.0,
+    "duration": 6,
     "damageRate": 0.12
   },
   {
@@ -78,7 +75,7 @@
     "rarity": "void",
     "description": "boosts your weapon damage\nand adds a dominance splash",
     "icon": "MissionSelectMap/asset_indicator_level1.png",
-    "damageBonus": 80.0,
+    "damageBonus": 80,
     "behavior": "dominance",
     "duration": 7.5,
     "damageRate": 0.36
@@ -94,5 +91,41 @@
     "behavior": "dominance",
     "duration": 12.5,
     "damageRate": 0.12
+  },
+  {
+    "id": "effect-my0z351m-771njk",
+    "name": "committed",
+    "itemType": "any",
+    "rarity": "any",
+    "description": "get committed",
+    "icon": "DungeonsII Effects/Committed.png",
+    "damageBonus": 86,
+    "behavior": "frozen",
+    "duration": 5.5,
+    "damageRate": 0.12
+  },
+  {
+    "id": "effect-my0z4tug-hjkvpk",
+    "name": "gravity pulse",
+    "itemType": "melee",
+    "rarity": "gravity",
+    "description": "pull in mobs",
+    "icon": "DungeonsII Effects/GravityPulse_Unique.png",
+    "damageBonus": 0,
+    "behavior": "gravity",
+    "duration": 4,
+    "damageRate": 0.12
+  },
+  {
+    "id": "effect-my0zb6x3-x3o078",
+    "name": "trial and error",
+    "itemType": "any",
+    "rarity": "any",
+    "description": "???????????????????",
+    "icon": "Trials/T_UI_Icon_Trials_Modifier_Wildcard.png",
+    "damageBonus": 64,
+    "behavior": "electric",
+    "duration": 3,
+    "damageRate": 0.3
   }
 ]

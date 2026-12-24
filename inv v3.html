@@ -42,6 +42,7 @@ body {
     transition: background-color 600ms ease, border-color 600ms ease, box-shadow 600ms ease;
     position: relative;
     isolation: isolate;
+    overflow: hidden;
 }
 
 .panel::before {
@@ -61,6 +62,48 @@ body {
 
 .panel > * {
     z-index: 1;
+}
+
+.v3-snowfall {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.v3-snow-decor {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 4;
+    height: 46px;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 13% 92% at 5% 100%, #f8fdff 0 68%, transparent 70%),
+        radial-gradient(ellipse 18% 130% at 23% 110%, #d8efff 0 67%, transparent 70%),
+        radial-gradient(ellipse 15% 105% at 45% 105%, #fff 0 68%, transparent 70%),
+        radial-gradient(ellipse 20% 135% at 70% 112%, #d9efff 0 67%, transparent 70%),
+        radial-gradient(ellipse 15% 110% at 94% 105%, #fff 0 68%, transparent 70%),
+        linear-gradient(to bottom, transparent 12%, #e9f8ff 20% 100%);
+    filter: drop-shadow(0 -2px 5px #bceaff88);
+}
+
+.v3-snow-decor::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 11px;
+    background: radial-gradient(ellipse at center, #fff 0 42%, #d9f3ff 45% 62%, transparent 68%) 0 0 / 30px 12px repeat-x;
+}
+
+.v3-snow-decor::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 15px;
+    background: repeating-linear-gradient(165deg, transparent 0 38px, #b9e3f34d 39px 43px, transparent 44px 76px);
 }
 
 html[data-reality="deepdark"] .panel::before {
@@ -1610,6 +1653,11 @@ border-radius:12px;
     padding: 6px 8px;
     cursor: pointer;
 }
+
+#realitySelect option:disabled {
+    color: #777782;
+    background: #24232a;
+}
 .welcome-main{
 
     flex:1;
@@ -2279,6 +2327,7 @@ transition: filter .2s ease;
 
 <div class="bg"></div>
 <div class="panel">
+    <canvas class="v3-snowfall" aria-hidden="true"></canvas>
     <div class="amethyst-decor" aria-hidden="true">
         <span class="amethyst-stage amethyst-stage-large amethyst-stage-one"></span>
         <span class="amethyst-stage amethyst-stage-small amethyst-stage-two"></span>
@@ -2294,6 +2343,7 @@ transition: filter .2s ease;
         <span class="amethyst-stage amethyst-stage-cluster amethyst-stage-twelve"></span>
         <span class="amethyst-stage amethyst-stage-large amethyst-stage-thirteen"></span>
     </div>
+    <div class="v3-snow-decor" aria-hidden="true"></div>
 <!-- seasonal  items have to include 0, true/false and the seasonal mission level (1-3)!-->
  <!-- use weapon maker to help code weapons with stats filled out-->
     <!-- ITEMS -->
@@ -2637,10 +2687,12 @@ onclick="window.triggerBadgeAction?.('portal:amethyst-stupid-stuff', 1); window.
   <script src="badge-system.js?v=20261205-open-world-badge-progress1"></script>
   <script src="save-format.js?v=20261213-open-world-progression1"></script>
   <script src="save-tools.js?v=20261205-save-profiles2"></script>
-<script src="admin-panel.js?v=20261205-open-world-options1"></script>
+<script src="admin-panel.js?v=20261223-start-collapsed1"></script>
   <script src="settings-panel.js?v=20261205-more-settings1"></script>
   <script src="lyrics-panel.js?v=20261222-mp4-tutorial1"></script>
   <script src="open-world.js?v=20261220-open-world-ui-map2"></script>
   <script src="loadout-manager.js?v=20261205-shared-loadouts1"></script>
   <script src="mob-editor-bridge.js?v=20261213-custom-mob-editor1"></script>
   <script src="music-library.js?v=20261222-mp4-lyrics1"></script>
+  <script src="snowfall.js?v=20261223-panel-snow2"></script>
+  <script src="site-control.js?v=20261223-public-controls1"></script>

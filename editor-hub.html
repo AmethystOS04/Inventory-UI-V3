@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>inventory ui editor hub</title>
+  <link rel="stylesheet" href="editor-hub.css?v=20261223-tabbed-editor2">
+</head>
+<body>
+  <main class="hub">
+    <header class="hub-head">
+      <h1>editor hub</h1>
+      <a class="game-link" href="inv%20v3.html">open v3</a>
+    </header>
+    <nav id="editorTabs" class="editor-tabs" role="tablist" aria-label="project editors">
+      <button class="editor-tab active" id="tab-items" type="button" role="tab" aria-selected="true" aria-controls="editorPanel" data-editor="items">items</button>
+      <button class="editor-tab" id="tab-badges" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="badges">badges</button>
+      <button class="editor-tab" id="tab-events" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="events">events</button>
+      <button class="editor-tab" id="tab-quests" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="quests">quests and arena</button>
+      <button class="editor-tab" id="tab-effects" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="effects">effects</button>
+      <button class="editor-tab" id="tab-mobs" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="mobs">open world mobs</button>
+      <button class="editor-tab" id="tab-music" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="music">music</button>
+      <button class="editor-tab" id="tab-saves" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="saves">saves</button>
+      <button class="editor-tab" id="tab-changelog" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="changelog">changelog</button>
+      <button class="editor-tab" id="tab-site" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="site">site controls</button>
+      <button class="editor-tab" id="tab-wiki" type="button" role="tab" aria-selected="false" aria-controls="editorPanel" data-editor="wiki">wiki</button>
+    </nav>
+    <section id="editorPanel" class="editor-frame-wrap" role="tabpanel" aria-labelledby="tab-items">
+      <div class="frame-loading" id="frameLoading">loading editor</div>
+      <iframe id="editorFrame" title="items editor" loading="eager"></iframe>
+    </section>
+  </main>
+  <script src="editor-hub.js?v=20261223-tabbed-editor1"></script>
+</body>
+</html>

@@ -338,19 +338,25 @@ function applyReality(realityName) {
 }
 
 function setReality(realityName) {
+    if (realityName !== "default" && window.SITE_CONTROL_SETTINGS?.realities?.[realityName] !== true) {
+        const selector = document.getElementById("realitySelect");
+        if (selector) selector.value = "default";
+        return;
+    }
     applyReality(realityName);
     localStorage.setItem("reality", realityName);
 }
-const savedReality = localStorage.getItem("reality") || "default";
-
-applyReality(savedReality);
+setReality("default");
 const realitySelect = document.getElementById("realitySelect");
 
 if (realitySelect) {
-    const currentReality =
-        localStorage.getItem("reality") || "default";
+    realitySelect.value = "default";
 
-    realitySelect.value = currentReality;
+    Array.from(realitySelect.options).forEach(option => {
+        if (option.value === "default") return;
+        option.disabled = true;
+        option.textContent = `🔒 ${option.textContent.toLowerCase()}`;
+    });
 
     realitySelect.addEventListener("change", () => {
         setReality(realitySelect.value);
