@@ -18,8 +18,9 @@
     const positionKey = 'inventoryAdminPanelPositionV1';
     const root = document.createElement('aside');
     root.id = 'inventoryAdminPanel';
+    root.classList.add('iap-collapsed');
     root.innerHTML = `
-        <header class="iap-head"><strong>local admin</strong><button class="iap-collapse" type="button" aria-label="collapse admin panel">−</button></header>
+        <header class="iap-head"><strong>local admin</strong><button class="iap-collapse" type="button" aria-label="expand admin panel">+</button></header>
         <div class="iap-body">
             <section><h3>balances</h3><div class="iap-balance"><label for="iapAp">ap</label><input id="iapAp" type="text" inputmode="decimal" placeholder="amount"><button type="button" data-set-balance="ap">set</button></div><div class="iap-balance"><label for="iapMp">mp</label><input id="iapMp" type="text" inputmode="decimal" placeholder="amount"><button type="button" data-set-balance="mp">set</button></div><div class="iap-balance"><label for="iapStardust">dust</label><input id="iapStardust" type="text" inputmode="decimal" placeholder="amount"><button type="button" data-set-balance="stardust">set</button></div></section>
             <section><h3>items</h3><select id="iapItem" aria-label="choose item"><option value="">loading items</option></select><div class="iap-actions"><button type="button" data-item-action="give">give item</button><button type="button" data-item-action="lock">lock item</button></div><button class="iap-wide" type="button" data-item-action="give-all">give all items</button><details id="iapMultiItemDropdown"><summary>choose multiple items</summary><input id="iapMultiItemSearch" type="search" placeholder="search items" aria-label="search items"><div id="iapMultiItemOptions" role="group" aria-label="items to select"></div></details><div class="iap-actions"><button type="button" data-item-action="give-selected">give items</button><button type="button" data-item-action="lock-selected">lock items</button></div><button class="iap-wide" type="button" data-item-action="lock-all">lock all items</button></section>

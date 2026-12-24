@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "maintenance": {
+    "v3": {
+      "enabled": true,
+      "message": "v3 is down currently, check back later"
+    },
+    "wiki": {
+      "enabled": true,
+      "message": "the wiki is down currently, check back later"
+    }
+  },
+  "features": {
+    "snow": true,
+    "inventory": true,
+    "portal": true,
+    "balances": true,
+    "openWorld": true,
+    "riftArena": true,
+    "quests": true,
+    "music": true,
+    "itemEffects": true,
+    "stardustImbuing": true
+  },
+  "realities": {
+    "default": true,
+    "void": false,
+    "midnight": false,
+    "starrynight": false,
+    "aurora": false,
+    "nebula": false,
+    "galatic": false,
+    "purplevoid": false,
+    "darkmode": false,
+    "lightmode": false,
+    "amethyst": false,
+    "blush": false,
+    "deepdark": false,
+    "howlingwoods": false,
+    "carapace": false,
+    "allinone": false,
+    "morepurplethanpurple": false,
+    "pitchblack": false,
+    "lightsout": false,
+    "cocacola": false,
+    "theheatdeathoftheuniverse": false,
+    "itsallyourfault": false,
+    "seasonaltrials": false,
+    "ripandtearuntilitsdone": false,
+    "the_event_horizon": false,
+    "moonlightsguide": false,
+    "starlightscuriousity": false
+  }
+}

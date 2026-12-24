@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>v3 site controls</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#100b18;color:#f3eafa}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#35104a,#100b18 55%);padding:28px}.shell{max-width:1100px;margin:0 auto}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:1px solid #603273;padding:8px 0 20px}.head h1{margin:0;color:#ff67e7;font-size:clamp(26px,4vw,42px)}.head p{margin:5px 0 0;color:#c6aecf}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.toolbar button,.toolbar label{border:1px solid #9736a4;border-radius:9px;background:#281334;color:#f4d7ff;padding:10px 14px;font:inherit;cursor:pointer}.toolbar .primary{background:#9706ad;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:18px;border:1px solid #492759;border-radius:14px;background:#171020eF;box-shadow:0 8px 28px #0004}.card h2{margin:0 0 6px;color:#82f0ff;font-size:18px}.card p{margin:0 0 14px;color:#c9b9d1;line-height:1.45}.toggle-list{display:grid;gap:9px}.toggle{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #382344;border-radius:9px;background:#100b18;cursor:pointer}.toggle input{width:18px;height:18px;accent-color:#dd28d0}.toggle span{flex:1}.toggle small{color:#ad91b7}.field{display:grid;gap:7px;margin:12px 0}.field input{width:100%;padding:10px;border:1px solid #593767;border-radius:8px;background:#0c0811;color:#fff;font:inherit}.status{min-height:22px;margin:12px 0;color:#83f5d2}.hint{font-size:13px;color:#ae9db8}.wide{grid-column:1/-1}.hidden{display:none!important}@media(max-width:700px){body{padding:16px}.grid{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="head"><div><h1>v3 site controls</h1><p>control what every visitor can access when this settings file is public</p></div><a href="inv%20v3.html" style="color:#8bdff0">open v3</a></header>
+<div class="toolbar"><button id="save" class="primary" type="button">save settings file</button><button id="download" type="button">download settings file</button><button id="publish" type="button">publish to github</button><button id="import" type="button">import settings file</button><input id="file" class="hidden" type="file" accept=".json,application/json"></div>
+<div class="grid">
+<section class="card"><h2>public availability</h2><p>turn a whole page off and show a maintenance message instead</p><div class="toggle-list"><label class="toggle"><input id="v3Enabled" type="checkbox"><span>v3 is available</span></label><label class="field" for="v3Message">v3 unavailable message<input id="v3Message" maxlength="300"></label><label class="toggle"><input id="wikiEnabled" type="checkbox"><span>wiki is available</span></label><label class="field" for="wikiMessage">wiki unavailable message<input id="wikiMessage" maxlength="300"></label></div></section>
+<section class="card"><h2>v3 features</h2><p>these switches apply to everyone using the published settings file</p><div id="featureList" class="toggle-list"></div></section>
+<section class="card wide"><h2>reality access</h2><p>default always stays available, other realities can be enabled or locked for everyone</p><div id="realityList" class="toggle-list" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></section>
+</div>
+<p class="hint">save writes site-control.json in the project when the local editor api is available, download works without the api, and publish commits and pushes the file</p>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+(() => {
+  const realities = [
+    ['default','default'],['void','void'],['midnight','midnight'],['starrynight','starry night'],['aurora','aurora'],['nebula','nebula'],['galatic','galatic'],['purplevoid','purple void'],['darkmode','dark mode'],['lightmode','light mode'],['amethyst','amethyst'],['blush','blush'],['deepdark','deep dark'],['howlingwoods','howling woods'],['carapace','carapace'],['allinone','all in one'],['morepurplethanpurple','more purple than purple'],['pitchblack','pitch black'],['lightsout','lights out'],['cocacola','coca cola'],['theheatdeathoftheuniverse','the heat death of the universe'],['itsallyourfault',"it's all your fault"],['seasonaltrials','seasonal trials'],['ripandtearuntilitsdone',"rip and tear until it's done"],['the_event_horizon','the event horizon'],['moonlightsguide',"moonlight's guide"],['starlightscuriousity',"starlight's curiousity"]
+  ];
+const features = [['snow','snow effects'],['inventory','item inventory'],['portal','portal panel'],['balances','currency balances'],['openWorld','open world'],['riftArena','rift arena'],['quests','daily and weekly quests'],['music','music player'],['itemEffects','item effects'],['stardustImbuing','stardust imbuing']];
+  const status = document.getElementById('status');
+  let settings = {schemaVersion:1,maintenance:{v3:{enabled:true,message:'v3 is down currently, check back later'},wiki:{enabled:true,message:'the wiki is down currently, check back later'}},features:Object.fromEntries(features.map(([key])=>[key,true])),realities:Object.fromEntries(realities.map(([key])=>[key,key==='default']))};
+  const escapeAttr = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+  function render(){
+    document.getElementById('v3Enabled').checked=settings.maintenance.v3.enabled;
+    document.getElementById('wikiEnabled').checked=settings.maintenance.wiki.enabled;
+    document.getElementById('v3Message').value=settings.maintenance.v3.message;
+    document.getElementById('wikiMessage').value=settings.maintenance.wiki.message;
+    document.getElementById('featureList').innerHTML=features.map(([key,label])=>`<label class="toggle"><input type="checkbox" data-feature="${key}" ${settings.features[key]?'checked':''}><span>${label}</span></label>`).join('');
+    document.getElementById('realityList').innerHTML=realities.map(([key,label])=>`<label class="toggle"><input type="checkbox" data-reality="${key}" ${settings.realities[key]?'checked':''} ${key==='default'?'disabled':''}><span>${label}</span>${key==='default'?'<small>always on</small>':''}</label>`).join('');
+  }
+  function collect(){
+    settings={schemaVersion:1,maintenance:{v3:{enabled:document.getElementById('v3Enabled').checked,message:document.getElementById('v3Message').value.trim()||'v3 is down currently, check back later'},wiki:{enabled:document.getElementById('wikiEnabled').checked,message:document.getElementById('wikiMessage').value.trim()||'the wiki is down currently, check back later'}},features:{},realities:{default:true}};
+    features.forEach(([key])=>settings.features[key]=document.querySelector(`[data-feature="${key}"]`)?.checked ?? true);
+    realities.forEach(([key])=>settings.realities[key]=key==='default'||Boolean(document.querySelector(`[data-reality="${key}"]`)?.checked));
+    return settings;
+  }
+  async function responseJson(response){let body;try{body=await response.json()}catch{throw new Error('the local editor api did not return json')}if(!response.ok)throw new Error(body.error||'the request failed');return body}
+  document.getElementById('save').onclick=async()=>{try{const data=await responseJson(await fetch('/api/site-control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(collect())}));status.textContent=data.message+' · public file is ready to publish'}catch(error){status.textContent=error.message+' · use download settings file if this server has no editor api'}};
+  document.getElementById('download').onclick=()=>{const blob=new Blob([JSON.stringify(collect(),null,2)+'\n'],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='site-control.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);status.textContent='downloaded site-control.json · add it to the project and publish it'};
+  document.getElementById('publish').onclick=async()=>{try{const data=await responseJson(await fetch('/api/publish-site-control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(collect())}));status.textContent=data.message}catch(error){status.textContent=error.message}};
+  document.getElementById('import').onclick=()=>document.getElementById('file').click();
+  document.getElementById('file').onchange=async event=>{const file=event.target.files?.[0];if(!file)return;try{const value=JSON.parse(await file.text());if(value.schemaVersion!==1||!value.maintenance||!value.features||!value.realities)throw new Error();settings={schemaVersion:1,maintenance:{v3:{enabled:value.maintenance.v3?.enabled!==false,message:String(value.maintenance.v3?.message||'v3 is down currently, check back later')},wiki:{enabled:value.maintenance.wiki?.enabled!==false,message:String(value.maintenance.wiki?.message||'the wiki is down currently, check back later')}},features:Object.fromEntries(features.map(([key])=>[key,value.features[key]!==false])),realities:Object.fromEntries(realities.map(([key])=>[key,key==='default'||value.realities[key]===true]))};render();status.textContent='settings file loaded'}catch{status.textContent='that file is not a supported site settings file'}event.target.value=''};
+  fetch('/api/site-control',{cache:'no-store'}).then(responseJson).then(value=>{settings=value;render();status.textContent='loaded site-control.json'}).catch(()=>{render();status.textContent='using the built in settings until you import or save a file'});
+})();
+</script>
+</body>
+</html>
