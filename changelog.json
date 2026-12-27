@@ -3,6 +3,14 @@
   "project": "Inventory UI",
   "versions": [
     {
+      "version": "3.6.5.1",
+      "date": "2026-12-26",
+      "title": "site settings patches",
+      "status": "published",
+      "summary": "",
+      "sections": []
+    },
+    {
       "version": "3.6.5",
       "date": "2026-12-26",
       "title": "yes",
