@@ -11,7 +11,7 @@
     }
   },
   "features": {
-    "snow": true,
+    "snow": false,
     "inventory": true,
     "portal": true,
     "balances": true,
