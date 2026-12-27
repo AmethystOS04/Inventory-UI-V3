@@ -3,6 +3,14 @@
   "project": "Inventory UI",
   "versions": [
     {
+      "version": "3.6.5",
+      "date": "2026-12-26",
+      "title": "yes",
+      "status": "published",
+      "summary": "",
+      "sections": []
+    },
+    {
       "version": "3.6.4",
       "date": "2026-12-23",
       "title": "christmas update p2",
